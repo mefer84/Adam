@@ -1,6 +1,6 @@
 # Adam Coiffeur – Entwurf neue Website
 
-Statische Website (eine `index.html` und der Ordner `img/`), Deutsch und Englisch umschaltbar.
+Statische Website (eine `index.html` und der Ordner `img/`), Deutsch, Französisch und Englisch umschaltbar. Auf dem Handy gibt es unten eine Leiste mit «Termin buchen» und «Anrufen».
 
 **Online stellen mit Vercel:** Auf vercel.com «Add New… → Project» wählen, dieses Repository importieren und auf «Deploy» klicken. Es braucht keine Einstellungen, kein Framework und keinen Build-Befehl.
 

@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
 <meta name="robots" content="noindex, nofollow">
 <title>Adam Coiffeur – Coiffeur in Baar (Entwurf)</title>
 <meta name="description" content="Coiffeur für Damen, Herren und Kinder an der Marktgasse 7 in Baar. Online Termin buchen.">
@@ -19,10 +20,10 @@ body{margin:0;background:var(--ink);color:var(--sand);font-family:Manrope,system
 img{max-width:100%;height:auto}
 a{color:#E2C48E}a:hover{color:#F4E3C2}
 section{scroll-margin-top:12px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
 .sec{padding-top:112px;padding-bottom:112px}
 .light{background:var(--sand);color:var(--ink)}
-.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
 .light .eyebrow{color:var(--dbrass)}
 .h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1}
 .h2 em{color:var(--brass)}.light .h2 em{color:var(--dbrass)}
@@ -71,11 +72,21 @@ h1 em{color:var(--brass)}
 .dots{position:absolute;left:50%;top:-20px;transform:translateX(-50%);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 22%,#000 0%,rgba(0,0,0,.5) 45%,transparent 75%);mask-image:radial-gradient(ellipse 50% 50% at 50% 22%,#000 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
 .lamp{position:absolute;top:0;z-index:2;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite alternate}
 .lamp svg{display:block;overflow:visible}
-.lamp .halo{animation:glow 2.6s ease-in-out infinite alternate}
-.on{animation:on 1.8s ease-out .2s both}
+.lamp{--on:.3s}
+.lamp .halo{animation:haloon 1.5s linear var(--on) both,glow2 2.6s ease-in-out calc(var(--on) + 1.5s) infinite alternate}
+.lamp .dim{opacity:0;animation:dimoff 1.5s linear var(--on) both}
+.on{animation:on 1.8s ease-out .8s both}
 @keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 @keyframes glow{from{opacity:.7}to{opacity:1}}
 @keyframes on{from{opacity:0}to{opacity:1}}
+@keyframes dimoff{0%,20%{opacity:.85}28%{opacity:.08}34%{opacity:.7}44%{opacity:0}52%{opacity:.4}62%,100%{opacity:0}}
+@keyframes haloon{0%,20%{opacity:0}28%{opacity:.9}34%{opacity:.2}44%{opacity:1}52%{opacity:.55}62%,100%{opacity:1}}
+@keyframes glow2{from{opacity:1}to{opacity:.72}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-text>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>:nth-child(2){animation-delay:.12s}.hero-text>:nth-child(3){animation-delay:.26s}
+.hero-text>:nth-child(4){animation-delay:.4s}.hero-text>:nth-child(5){animation-delay:.54s}
+.arch{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .2s both}
 .arch{position:relative}
 .arch .outline{position:absolute;top:-18px;right:-18px;bottom:18px;left:18px;border:1px solid var(--brass);border-radius:999px 999px 0 0}
 .arch img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 30%;border-radius:999px 999px 0 0;background:#221E19}
@@ -253,7 +264,33 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px;font-size:14px;color:var(--muted)}
 .foot span{display:flex;flex-wrap:wrap;gap:20px}
 
-@media (prefers-reduced-motion:reduce){.track,.lamp,.lamp .halo,.on{animation:none}html{scroll-behavior:auto}}
+/* Lampen an den Abschnitten: gehen beim Hinscrollen an */
+.lampi{flex:none;display:block;margin-top:-11px;overflow:visible;transform-origin:50% 0}
+.js .lampi{filter:brightness(.4) saturate(.45)}
+.js .lampi .lh{opacity:0}
+.is-in .lampi{animation:flick 1.3s linear .45s both,swing 4.6s ease-in-out 1.75s infinite alternate}
+.is-in .lampi .lh{animation:halo .9s ease-out 1.05s both,breathe 3.2s ease-in-out 1.95s infinite alternate}
+@keyframes flick{0%{filter:brightness(.4) saturate(.45)}26%{filter:brightness(1.2) saturate(1)}34%{filter:brightness(.5) saturate(.6)}48%{filter:brightness(1.12) saturate(1)}56%{filter:brightness(.72) saturate(.85)}70%,100%{filter:none}}
+@keyframes halo{from{opacity:0}to{opacity:1}}
+@keyframes breathe{from{opacity:1}to{opacity:.55}}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+/* Abschnitte gleiten beim Scrollen ein */
+.js .rv,.js .rvk>*{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.is-in,.js .rvk>.is-in{opacity:1;transform:none}
+
+/* Buchungsleiste auf dem Handy */
+.dock{display:none}
+@media (max-width:760px){
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(18,16,14,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s}
+.js .dock.off{transform:translateY(110%);visibility:hidden}
+.dock a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.dock .call{border:1px solid #5A5146;color:var(--sand)}.dock .call:hover{color:var(--sand)}
+.dock .book{flex:1.5;background:var(--brass);color:var(--ink)}.dock .book:hover{color:var(--ink)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+@media (prefers-reduced-motion:reduce){.track,.lamp,.lamp .halo,.lamp .dim,.on,.hero-text>*,.arch,.is-in .lampi,.is-in .lampi .lh{animation:none}.js .lampi{filter:none}.js .lampi .lh{opacity:1}.js .rv,.js .rvk>*{opacity:1;transform:none;transition:none}.dock{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -267,7 +304,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 <a href="#preise" data-i18n="navPrices">Preise</a>
 <a href="#einblicke" data-i18n="navGallery">Einblicke</a>
 <a href="#kontakt" data-i18n="navContact">Kontakt</a>
-<div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<div class="lang" role="group" aria-label="Sprache / Langue / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <a href="#buchen" class="btn btn-gold" data-i18n="bookNow">Termin buchen</a>
 </nav>
 </header>
@@ -288,13 +325,14 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 <radialGradient id="acLs" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#1A1006" stop-opacity="0"/><stop offset="0.6" stop-color="#1A1006" stop-opacity="0.12"/><stop offset="1" stop-color="#1A1006" stop-opacity="0.78"/></radialGradient>
 <radialGradient id="acLg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD58A" stop-opacity="0.6"/><stop offset="0.45" stop-color="#F0B45A" stop-opacity="0.2"/><stop offset="1" stop-color="#F0B45A" stop-opacity="0"/></radialGradient>
 <pattern id="acLp" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="0.95" fill="#FFE6A8"/></pattern>
+<pattern id="acLq" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r="0.62" fill="#FFE6A8"/></pattern>
 <pattern id="acDots" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M12 5l1.3 3.7 3.7 1.3-3.7 1.3L12 15l-1.3-3.7L7 10l3.7-1.3z" fill="#F3D08A" fill-opacity="0.6"/><circle cx="33" cy="31" r="1.6" fill="#F3D08A" fill-opacity="0.5"/><circle cx="37" cy="9" r="1" fill="#F3D08A" fill-opacity="0.45"/><circle cx="15" cy="37" r="1.2" fill="#F3D08A" fill-opacity="0.45"/></pattern>
 </defs></svg>
 <div class="glow on" aria-hidden="true"></div>
 <svg class="dots on" aria-hidden="true" width="900" height="720"><rect width="900" height="720" fill="url(#acDots)"/></svg>
-<div class="lamp" aria-hidden="true" style="left:calc(30% - 38px);width:76px;animation-duration:6s;animation-delay:-2s"><svg width="76" height="108" viewBox="0 0 76 108"><line x1="38" y1="0" x2="38" y2="56" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="38" cy="81" r="38" fill="url(#acLg)"/><rect x="34" y="55" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="38" cy="81" r="19" fill="url(#acLb)"/><circle cx="38" cy="81" r="19" fill="url(#acLp)"/><circle cx="38" cy="81" r="19" fill="url(#acLs)"/><circle cx="38" cy="103" r="2.5" fill="#9C7A3E"/></svg></div>
-<div class="lamp" aria-hidden="true" style="left:calc(52% - 50px);width:100px;animation-duration:5s;animation-delay:-.5s"><svg width="100" height="156" viewBox="0 0 100 156"><line x1="50" y1="0" x2="50" y2="92" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="50" cy="123" r="50" fill="url(#acLg)"/><rect x="46" y="91" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="50" cy="123" r="25" fill="url(#acLb)"/><circle cx="50" cy="123" r="25" fill="url(#acLp)"/><circle cx="50" cy="123" r="25" fill="url(#acLs)"/><circle cx="50" cy="151" r="2.5" fill="#9C7A3E"/></svg></div>
-<div class="lamp" aria-hidden="true" style="left:calc(74% - 42px);width:84px;animation-duration:6.8s;animation-delay:-3.2s"><svg width="84" height="128" viewBox="0 0 84 128"><line x1="42" y1="0" x2="42" y2="72" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="42" cy="99" r="42" fill="url(#acLg)"/><rect x="38" y="71" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="42" cy="99" r="21" fill="url(#acLb)"/><circle cx="42" cy="99" r="21" fill="url(#acLp)"/><circle cx="42" cy="99" r="21" fill="url(#acLs)"/><circle cx="42" cy="123" r="2.5" fill="#9C7A3E"/></svg></div>
+<div class="lamp" aria-hidden="true" style="left:calc(30% - 38px);width:76px;animation-duration:6s;animation-delay:-2s;--on:.75s"><svg width="76" height="108" viewBox="0 0 76 108"><line x1="38" y1="0" x2="38" y2="56" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="38" cy="81" r="38" fill="url(#acLg)"/><rect x="34" y="55" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="38" cy="81" r="19" fill="url(#acLb)"/><circle cx="38" cy="81" r="19" fill="url(#acLp)"/><circle cx="38" cy="81" r="19" fill="url(#acLs)"/><circle class="dim" cx="38" cy="81" r="19" fill="#140D06"/><circle cx="38" cy="103" r="2.5" fill="#9C7A3E"/></svg></div>
+<div class="lamp" aria-hidden="true" style="left:calc(52% - 50px);width:100px;animation-duration:5s;animation-delay:-.5s;--on:.3s"><svg width="100" height="156" viewBox="0 0 100 156"><line x1="50" y1="0" x2="50" y2="92" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="50" cy="123" r="50" fill="url(#acLg)"/><rect x="46" y="91" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="50" cy="123" r="25" fill="url(#acLb)"/><circle cx="50" cy="123" r="25" fill="url(#acLp)"/><circle cx="50" cy="123" r="25" fill="url(#acLs)"/><circle class="dim" cx="50" cy="123" r="25" fill="#140D06"/><circle cx="50" cy="151" r="2.5" fill="#9C7A3E"/></svg></div>
+<div class="lamp" aria-hidden="true" style="left:calc(74% - 42px);width:84px;animation-duration:6.8s;animation-delay:-3.2s;--on:1.1s"><svg width="84" height="128" viewBox="0 0 84 128"><line x1="42" y1="0" x2="42" y2="72" stroke="#8A6A35" stroke-width="1.2" stroke-dasharray="3 2"/><circle class="halo" cx="42" cy="99" r="42" fill="url(#acLg)"/><rect x="38" y="71" width="8" height="8" rx="2" fill="#9C7A3E"/><circle cx="42" cy="99" r="21" fill="url(#acLb)"/><circle cx="42" cy="99" r="21" fill="url(#acLp)"/><circle cx="42" cy="99" r="21" fill="url(#acLs)"/><circle class="dim" cx="42" cy="99" r="21" fill="#140D06"/><circle cx="42" cy="123" r="2.5" fill="#9C7A3E"/></svg></div>
 <div class="arch">
 <div class="outline" aria-hidden="true"></div>
 <img src="img/hero.jpg" alt="Adam föhnt einem Kunden die Haare" data-i18n-alt="altHero" width="1100" height="1467">
@@ -310,12 +348,12 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 
 <section id="adam" class="light">
 <div class="wrap sec adam">
-<div class="adam-pics">
+<div class="adam-pics rv">
 <img class="main" src="img/adam.jpg" alt="Adam an der Theke seines Salons, darüber marokkanische Messinglampen" data-i18n-alt="altAdam" width="907" height="1100">
 <img class="lampe" src="img/lampe.jpg" alt="Marokkanische Messinglampe im Salon" data-i18n-alt="altLamp" width="245" height="244">
 </div>
-<div class="adam-text">
-<div class="eyebrow" data-i18n="adamLabel">01 — Das ist Adam</div>
+<div class="adam-text rvk">
+<div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="adamLabel">01 — Das ist Adam</span></div>
 <h2 class="h2">Grüezi. Bonjour.<br><span class="ar" lang="ar" dir="rtl">أهلاً وسهلاً</span></h2>
 <p data-i18n="adamText">Adam hat marokkanische Wurzeln und führt seinen Salon an der Marktgasse in Baar. Bei ihm beginnt jeder Termin mit einem Gespräch: Erst wird zugehört, dann geschnitten.</p>
 <div class="facts" id="facts"></div>
@@ -325,18 +363,18 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 </section>
 
 <section id="preise" class="wrap sec prices">
-<div class="head-row">
-<div><div class="eyebrow" data-i18n="priceLabel">02 — Leistungen &amp; Preise</div><h2 class="h2"><span data-i18n="priceH2a">Alle Preise</span><br><em data-i18n="priceH2b">auf einen Blick.</em></h2></div>
+<div class="head-row rv">
+<div><div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="priceLabel">02 — Leistungen &amp; Preise</span></div><h2 class="h2"><span data-i18n="priceH2a">Alle Preise</span><br><em data-i18n="priceH2b">auf einen Blick.</em></h2></div>
 <p data-i18n="priceNote">Alle Preise in CHF. Bei den Damen richtet sich der Preis nach der Haarlänge.</p>
 </div>
-<div class="ladies">
+<div class="ladies rv">
 <span class="icon-badge"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28c2.5-3 3.5-7.5 3.5-12.5c0-6.5 3.5-10.5 7.5-10.5s7.5 4 7.5 10.5c0 5 1 9.5 3.5 12.5M14.5 16a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M12 35c1.2-4.5 4.2-7 8-7s6.8 2.5 8 7"/></svg></span>
 <div class="ladies-top"><h3 data-i18n="ladies">Damen</h3><span data-i18n="ladiesNote">Preis nach Haarlänge</span></div>
 <div class="lg th"><span></span><span data-i18n="short">Kurz</span><span data-i18n="mid">Mittel</span><span data-i18n="long">Lang</span></div>
 <div id="ladies"></div>
 </div>
-<div class="cats" id="cats"></div>
-<div class="ritual" id="ritual">
+<div class="cats rvk" id="cats"></div>
+<div class="ritual rv" id="ritual">
 <img src="img/ritual.jpg" alt="Adam bei einer Pflegebehandlung, der Kunde entspannt mit Wattepads auf den Augen" data-i18n-alt="altRitual" width="725" height="901">
 <div class="ritual-text">
 <div class="eb" data-i18n="ritualLabel">Unser Ritual</div>
@@ -350,22 +388,22 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 
 <section id="buchen" class="light">
 <div class="wrap sec book">
-<div class="book-text">
-<div class="eyebrow" data-i18n="bookLabel">03 — Online-Termin</div>
+<div class="book-text rvk">
+<div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="bookLabel">03 — Online-Termin</span></div>
 <h2 class="h2"><span data-i18n="bookH2a">Termin buchen.</span><br><em data-i18n="bookH2b">Ohne Anruf.</em></h2>
 <div class="steps" id="steps"></div>
 <p class="note" data-i18n="demoNote">Zum Ausprobieren. Demo, es wird nichts gesendet.</p>
 </div>
-<div class="phone-wrap"><div class="phone"><div class="screen" id="booking" aria-live="polite"></div></div></div>
+<div class="phone-wrap rv"><div class="phone"><div class="screen" id="booking" aria-live="polite"></div></div></div>
 </div>
 </section>
 
 <section id="einblicke" class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
-<div class="head-row">
-<div><div class="eyebrow" data-i18n="galLabel">04 — Einblicke</div><h2 class="h2"><span data-i18n="galH2a">Aus dem</span><br><em data-i18n="galH2b">Salon.</em></h2></div>
+<div class="head-row rv">
+<div><div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="galLabel">04 — Einblicke</span></div><h2 class="h2"><span data-i18n="galH2a">Aus dem</span><br><em data-i18n="galH2b">Salon.</em></h2></div>
 <a href="https://www.instagram.com/adamcoiffure/" target="_blank" rel="noopener" class="btn btn-line" data-i18n="galIg">Mehr auf Instagram  →</a>
 </div>
-<div class="gal">
+<div class="gal rvk">
 <figure class="shot"><img src="img/hochsteck.jpg" alt="Adam vor dem Salon mit einer Kundin mit Hochsteckfrisur" data-i18n-alt="alt1" width="900" height="1200" loading="lazy" style="object-position:50% 40%"><figcaption data-i18n="cap1">Hochsteckfrisur</figcaption></figure>
 <figure class="shot"><img src="img/farbverlauf.jpg" alt="Lange Haare mit Farbverlauf und Locken" data-i18n-alt="alt2" width="725" height="901" loading="lazy"><figcaption data-i18n="cap2">Farbverlauf</figcaption></figure>
 <figure class="shot"><img src="img/salon.jpg" alt="Blick in den Salon mit den Messinglampen" data-i18n-alt="alt3" width="900" height="1201" loading="lazy"><figcaption data-i18n="cap3">Der Salon</figcaption></figure>
@@ -377,22 +415,22 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 
 <section id="bewertungen" class="light">
 <div class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
-<div class="head-row" style="gap:24px 40px">
-<div><div class="eyebrow" data-i18n="revLabel">05 — Bewertungen</div><h2 class="h2"><span data-i18n="revH2a">Das sagen</span><br><em data-i18n="revH2b">unsere Gäste.</em></h2></div>
+<div class="head-row rv" style="gap:24px 40px">
+<div><div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="revLabel">05 — Bewertungen</span></div><h2 class="h2"><span data-i18n="revH2a">Das sagen</span><br><em data-i18n="revH2b">unsere Gäste.</em></h2></div>
 <div class="score"><span class="num" data-i18n="revScore">[X,X]</span><span class="sc"><span class="stars" aria-hidden="true" data-stars="20"></span><span class="cnt" data-i18n="revCount">[Anzahl] Bewertungen auf Google</span></span></div>
 </div>
-<div class="revs">
+<div class="revs rvk">
 <figure class="rev"><span class="stars" aria-hidden="true" data-stars="16"></span><blockquote>«Eine Wohltat für Kopf, Haare und Augenbrauen. Ein Kurzurlaub, der schön macht. Bis demnächst.»</blockquote><figcaption data-i18n="revName">Bewertung auf Google</figcaption></figure>
 <figure class="rev"><span class="stars" aria-hidden="true" data-stars="16"></span><blockquote>«Adam ist sehr sympathisch, nimmt sich immer viel Zeit und gibt beim Haare waschen angenehme Kopfmassagen. Die Keratinbehandlung hat zu einem wunderbaren Ergebnis geführt, ich kann Adams Friseur nur empfehlen! Vielen Dank für alles, ich werde wiederkommen.»</blockquote><figcaption data-i18n="revName">Bewertung auf Google</figcaption></figure>
 <figure class="rev"><span class="stars" aria-hidden="true" data-stars="16"></span><blockquote>«Adam, du bist der Beste weit und breit. Ich fühle mich immer super, wenn du mir die Haare geschnitten hast, und du bist immer so ausgeglichen und ein sehr positiver Mensch.»</blockquote><figcaption data-i18n="revName">Bewertung auf Google</figcaption></figure>
 </div>
-<div class="row" style="gap:12px"><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener" class="btn btn-dark" data-i18n="revAll">Alle Bewertungen auf Google</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener" class="btn btn-out" data-i18n="revWrite">Bewertung schreiben</a></div>
+<div class="row rv" style="gap:12px"><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener" class="btn btn-dark" data-i18n="revAll">Alle Bewertungen auf Google</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener" class="btn btn-out" data-i18n="revWrite">Bewertung schreiben</a></div>
 </div>
 </section>
 
 <section id="gutscheine" class="wrap sec gift-sec">
-<div class="gh"><div class="eyebrow" style="margin-bottom:16px" data-i18n="giftLabel">06 — Gutscheine</div><h2 class="h2"><span data-i18n="giftH2a">Schenken Sie</span><br><em data-i18n="giftH2b">einen neuen Look.</em></h2></div>
-<div class="gifts">
+<div class="gh rv"><div class="eyebrow" style="margin-bottom:16px"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="giftLabel">06 — Gutscheine</span></div><h2 class="h2"><span data-i18n="giftH2a">Schenken Sie</span><br><em data-i18n="giftH2b">einen neuen Look.</em></h2></div>
+<div class="gifts rvk">
 <div class="gift gold"><svg class="deco" aria-hidden="true" width="200" height="200" viewBox="0 0 40 40" fill="none" stroke="#12100E" stroke-width="0.5" opacity="0.25"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></svg><div class="top"><span data-i18n="giftCard">GUTSCHEIN</span><img src="img/logo-dunkel.png" alt="Adam Coiffeur" width="253" height="60"></div><div><div class="amt">CHF 50</div><div class="val" data-i18n="valid6">6 Monate gültig</div></div></div>
 <div class="gift dark"><svg class="deco" aria-hidden="true" width="200" height="200" viewBox="0 0 40 40" fill="none" stroke="#C9A36A" stroke-width="0.5" opacity="0.5"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></svg><div class="top"><span data-i18n="giftCard">GUTSCHEIN</span><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"></div><div><div class="amt">CHF 100</div><div class="val" data-i18n="valid12">12 Monate gültig</div></div></div>
 </div>
@@ -400,15 +438,15 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 
 <section id="kontakt" class="light">
 <div class="wrap sec contact">
-<div class="contact-l">
-<div class="eyebrow" data-i18n="visitLabel">07 — Besuch</div>
+<div class="contact-l rvk">
+<div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="visitLabel">07 — Besuch</span></div>
 <h2 class="h2">Marktgasse 7<br><em>6340 Baar</em></h2>
 <a href="tel:+41415411033" class="bigtel">041 541 10 33</a>
 <div class="lines"><a href="tel:+41763074087">076 307 40 87</a><a href="mailto:info@adam-coiffeur.ch">info@adam-coiffeur.ch</a></div>
 <div class="row" style="gap:12px;padding-top:8px"><a href="#buchen" class="btn btn-dark" data-i18n="bookNow">Termin buchen</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener" class="btn btn-out" data-i18n="route">Route planen</a></div>
 <div class="links"><a href="https://www.instagram.com/adamcoiffure/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100063669543704" target="_blank" rel="noopener">Facebook</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener">Google</a></div>
 </div>
-<div class="hours">
+<div class="hours rv">
 <div class="hours-top"><h3 data-i18n="hours">Öffnungszeiten</h3><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M20 12v8l5 4"/></svg></div>
 <div id="hours"></div>
 </div>
@@ -416,9 +454,14 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
 </section>
 
 <footer class="wrap">
-<div class="foot-top"><img src="img/logo.png" alt="Adam Coiffeur – Hair Styling" width="253" height="60"><a href="#buchen" class="btn btn-gold" data-i18n="bookNow">Termin buchen</a></div>
+<div class="foot-top rv"><img src="img/logo.png" alt="Adam Coiffeur – Hair Styling" width="253" height="60"><a href="#buchen" class="btn btn-gold" data-i18n="bookNow">Termin buchen</a></div>
 <div class="foot"><span>© 2026 Adam Coiffeur · Marktgasse 7 · 6340 Baar</span><span><a href="https://www.instagram.com/adamcoiffure/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100063669543704" target="_blank" rel="noopener">Facebook</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener">Google</a><a href="#top" data-i18n="legal">Impressum</a><a href="#top" data-i18n="privacy">Datenschutz</a></span></div>
 </footer>
+
+<div class="dock off" id="dock" role="region" aria-label="Schnellzugriff" data-i18n-aria="dockLabel">
+<a class="call" href="tel:+41415411033"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="callNow">Anrufen</span></a>
+<a class="book" href="#buchen"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10h18a3 3 0 0 1 3 3v16a3 3 0 0 1 -3 3h-18a3 3 0 0 1 -3 -3v-16a3 3 0 0 1 3 -3zM8 16h24M14 7v6M26 7v6M15 24l3.5 3.5 6.5-7"/></svg><span data-i18n="bookNow">Termin buchen</span></a>
+</div>
 
 <script>
 (function () {
@@ -448,7 +491,8 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
       revLabel: '05 — Bewertungen', revH2a: 'Das sagen', revH2b: 'unsere Gäste.', revScore: '[X,X]', revCount: '[Anzahl] Bewertungen auf Google',
       revAll: 'Alle Bewertungen auf Google', revWrite: 'Bewertung schreiben', revName: 'Bewertung auf Google',
       giftLabel: '06 — Gutscheine', giftH2a: 'Schenken Sie', giftH2b: 'einen neuen Look.', giftCard: 'GUTSCHEIN', valid6: '6 Monate gültig', valid12: '12 Monate gültig',
-      visitLabel: '07 — Besuch', route: 'Route planen', hours: 'Öffnungszeiten', legal: 'Impressum', privacy: 'Datenschutz'
+      visitLabel: '07 — Besuch', route: 'Route planen', hours: 'Öffnungszeiten', legal: 'Impressum', privacy: 'Datenschutz',
+      callNow: 'Anrufen', dockLabel: 'Schnellzugriff'
     },
     en: {
       banner: 'Draft · New website for Adam Coiffeur',
@@ -474,7 +518,35 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
       revLabel: '05 — Reviews', revH2a: 'What our', revH2b: 'guests say.', revScore: '[X.X]', revCount: '[number] reviews on Google',
       revAll: 'All reviews on Google', revWrite: 'Write a review', revName: 'Review on Google',
       giftLabel: '06 — Gift cards', giftH2a: 'Give someone', giftH2b: 'a new look.', giftCard: 'GIFT CARD', valid6: 'Valid for 6 months', valid12: 'Valid for 12 months',
-      visitLabel: '07 — Visit us', route: 'Directions', hours: 'Opening hours', legal: 'Legal notice', privacy: 'Privacy'
+      visitLabel: '07 — Visit us', route: 'Directions', hours: 'Opening hours', legal: 'Legal notice', privacy: 'Privacy',
+      callNow: 'Call', dockLabel: 'Quick actions'
+    },
+    fr: {
+      banner: 'Projet · Nouveau site web pour Adam Coiffeur',
+      navAdam: 'Adam', navPrices: 'Tarifs', navGallery: 'Galerie', navContact: 'Contact', bookNow: 'Réserver',
+      welcome: 'Bienvenue à Baar', h1a: 'Précision à Baar.', h1b: 'Chaleur du Maroc.',
+      lead: 'Coiffeur pour femmes, hommes et enfants. Chaque rendez-vous commence par un conseil personnalisé, et un café vous attend.',
+      ctaBook: 'Réserver en ligne  →', ctaPrices: 'Voir les tarifs', badge: 'réserver en ligne', example: 'Exemples d’horaires',
+      altHero: 'Adam fait un brushing à un client',
+      adamLabel: '01 — Voici Adam',
+      adamText: 'Adam a des racines marocaines et tient son salon à la Marktgasse, à Baar. Chez lui, chaque rendez-vous commence par une discussion : d’abord écouter, ensuite couper.',
+      followIg: 'Suivre Adam sur Instagram  →',
+      altAdam: 'Adam au comptoir de son salon, sous des lampes marocaines en laiton', altLamp: 'Lampe marocaine en laiton dans le salon',
+      priceLabel: '02 — Prestations & tarifs', priceH2a: 'Tous les tarifs', priceH2b: 'en un coup d’œil.', priceNote: 'Tous les prix en CHF. Pour les femmes, le prix dépend de la longueur des cheveux.',
+      ladies: 'Femmes', ladiesNote: 'Prix selon la longueur', short: 'Courts', mid: 'Mi-longs', long: 'Longs',
+      ritualLabel: 'Notre rituel', ritualH: 'Le rituel d’Adam', ritualText: 'Un moment rien que pour vous : s’installer, se détendre et repartir avec une coiffure toute fraîche.',
+      ritualPrice: 'dès CHF 65', ritualSave: 'Hommes 65 au lieu de 75 · Femmes dès 95 au lieu de 110', ritualBook: 'Réserver le rituel',
+      altRitual: 'Adam pendant un soin, le client se détend, des cotons sur les yeux',
+      bookLabel: '03 — Rendez-vous en ligne', bookH2a: 'Prenez rendez-vous.', bookH2b: 'Sans téléphoner.', demoNote: 'À essayer. Démo, rien n’est envoyé.',
+      galLabel: '04 — Galerie', galH2a: 'Dans le', galH2b: 'salon.', galIg: 'Plus sur Instagram  →',
+      cap1: 'Chignon', cap2: 'Ombré', cap3: 'Le salon', cap4: 'Boucles', cap5: 'Au travail', cap6: 'Mèches',
+      alt1: 'Adam devant le salon avec une cliente coiffée d’un chignon', alt2: 'Cheveux longs ombrés et bouclés', alt3: 'Vue du salon et de ses lampes en laiton',
+      alt4: 'Boucles brunes avec des mèches claires', alt5: 'Adam fait les finitions d’un chignon', alt6: 'Des mèches sont peignées',
+      revLabel: '05 — Avis', revH2a: 'Ce que disent', revH2b: 'nos clients.', revScore: '[X,X]', revCount: '[nombre] avis sur Google',
+      revAll: 'Tous les avis sur Google', revWrite: 'Laisser un avis', revName: 'Avis Google',
+      giftLabel: '06 — Bons cadeaux', giftH2a: 'Offrez', giftH2b: 'un nouveau look.', giftCard: 'BON CADEAU', valid6: 'Valable 6 mois', valid12: 'Valable 12 mois',
+      visitLabel: '07 — Visite', route: 'Itinéraire', hours: 'Horaires', legal: 'Mentions légales', privacy: 'Confidentialité',
+      callNow: 'Appeler', dockLabel: 'Accès rapide'
     }
   };
   var IC = {
@@ -495,9 +567,46 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
   };
   var STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z';
 
+  /* Französisch für die Texte, die direkt im Code stehen (nach dem deutschen Text) */
+  var FR = {
+    'Heute noch frei': 'Encore libre aujourd’hui', 'Morgen frei': 'Libre demain', 'ab ': 'dès ', 'ab CHF ': 'dès CHF ',
+    'Öffnungszeiten': 'Horaires', 'Mo–Fr ab 9 Uhr': 'Lu–ve dès 9 h', 'Sa 8.30–17 · So geschlossen': 'Sa 8 h 30–17 h · di fermé',
+    'Adresse': 'Adresse', 'Route planen': 'Itinéraire', 'Telefon': 'Téléphone', 'Online buchen': 'Réserver en ligne',
+    'Rund um die Uhr': '24 h sur 24', 'In drei Schritten, ohne Anruf': 'En trois étapes, sans appeler',
+    'Kaffee zur Begrüssung': 'Un café pour vous accueillir', 'Erst ankommen, dann geht es los.': 'On s’installe d’abord, puis on commence.',
+    'Beratung in Ihrer Sprache.': 'Des conseils dans votre langue.', 'Beratung vor jedem Schnitt': 'Un conseil avant chaque coupe',
+    'Gemeinsam den passenden Look finden.': 'Trouver ensemble le look qui vous va.', 'Marokkanische Wurzeln': 'Racines marocaines',
+    'Mit Herzlichkeit und Gastfreundschaft.': 'Avec chaleur et hospitalité.',
+    'Waschen, Schneiden, Styling': 'Shampoing, coupe, coiffage', 'Waschen & Föhnen': 'Shampoing & brushing', 'Färben': 'Coloration',
+    'Strähnen (Folien)': 'Mèches (papillotes)', 'Dauerwelle': 'Permanente',
+    'Herren & Bart': 'Hommes & barbe', 'Herrenhaarschnitt': 'Coupe homme', 'Bart rasieren': 'Rasage de la barbe', 'Bart färben': 'Coloration de la barbe',
+    'Kinder & Teens': 'Enfants & ados', 'Kinderhaarschnitt': 'Coupe enfant', 'bis 12 Jahre': 'jusqu’à 12 ans', '12 bis 18 Jahre': 'de 12 à 18 ans',
+    'Behandlungen': 'Soins', 'Keratin-Glättung': 'Lissage à la kératine', 'kurz 200 · mittel 300 · lang 400': 'courts 200 · mi-longs 300 · longs 400',
+    'Hair Botox': 'Botox capillaire', 'Gesichtsreinigung': 'Nettoyage du visage', 'Heisse Handtuchmassage': 'Massage à la serviette chaude',
+    'Haarmaske': 'Masque capillaire', 'Brauen & Wimpern': 'Sourcils & cils', 'Brauen zupfen oder färben': 'Épilation ou teinture des sourcils',
+    'Brauen zupfen und färben': 'Épilation et teinture des sourcils', 'Brauen-Threading': 'Épilation au fil', 'Wimpern färben': 'Teinture des cils',
+    'Haarwäsche mit Kopfmassage': 'Shampoing avec massage du cuir chevelu', 'Pflegemaske': 'Masque de soin',
+    'Schnitt oder Föhnfrisur, auf Wunsch mit Bart': 'Coupe ou brushing, barbe sur demande', 'Ein Kaffee dazu': 'Un café pour accompagner',
+    'Leistung wählen': 'Choisir une prestation', 'Mit Preis auf einen Blick.': 'Avec le prix, d’un coup d’œil.',
+    'Freie Zeit antippen': 'Toucher un horaire libre', 'Belegte Zeiten sind gesperrt. Doppelbuchungen sind ausgeschlossen.': 'Les horaires pris sont bloqués. Plus de doubles réservations.',
+    'Fertig': 'C’est réservé', 'Bestätigung und Erinnerung kommen automatisch.': 'Confirmation et rappel arrivent automatiquement.',
+    'Montag – Donnerstag': 'Lundi – jeudi', 'Freitag': 'Vendredi', 'Samstag': 'Samedi', 'Sonntag': 'Dimanche', 'geschlossen': 'fermé',
+    'Adams Ritual': 'Le rituel d’Adam', 'Pflege, heisses Tuch, Kaffee': 'Soin, serviette chaude, café', 'Wash & Cut': 'Shampoing & coupe',
+    'Damen Schnitt & Styling': 'Coupe & coiffage femme', 'Waschen, Schneiden, Föhnen': 'Shampoing, coupe, brushing', 'Coloration': 'Couleur complète',
+    'Strähnen': 'Mèches', 'Folien': 'Papillotes', 'Keratin': 'Kératine', 'Glättung': 'Lissage', 'Bart': 'Barbe', 'Rasieren oder färben': 'Rasage ou coloration',
+    'Heute': 'Aujourd’hui', 'Morgen': 'Demain', 'TAG': 'JOUR', 'UHRZEIT': 'HEURE', ' vergeben': ' pris', ' frei': ' libre',
+    'Durchgestrichene Zeiten sind schon vergeben.': 'Les horaires barrés sont déjà pris.', 'IHR TERMIN': 'VOTRE RENDEZ-VOUS',
+    'Vorname und Name': 'Prénom et nom', 'Handynummer': 'Numéro de mobile', 'Bitte beide Felder ausfüllen.': 'Veuillez remplir les deux champs.',
+    'Termin bestätigen': 'Confirmer le rendez-vous', 'Bis bald!': 'À bientôt !', 'Der Kaffee steht bereit.': 'Le café vous attend.',
+    'Im echten System kämen jetzt Bestätigung und Erinnerung aufs Handy.': 'Avec le vrai système, confirmation et rappel arriveraient maintenant sur votre mobile.',
+    'Schritt ': 'Étape ', ' von 3': ' sur 3', 'Ihr Termin ist bestätigt': 'Votre rendez-vous est confirmé', ' um ': ' à ', ' Uhr': '',
+    'Neue Buchung': 'Nouvelle réservation', '← Zurück': '← Retour', 'Bewertung auf Google': 'Avis Google'
+  };
+
   var lang = 'de';
-  try { var saved = localStorage.getItem('ac-lang'); if (saved === 'de' || saved === 'en') lang = saved; } catch (e) {}
-  function p(a, b) { return lang === 'de' ? a : b; }
+  try { var saved = localStorage.getItem('ac-lang'); if (saved === 'de' || saved === 'fr' || saved === 'en') lang = saved; } catch (e) {}
+  function p(a, b) { return lang === 'de' ? a : lang === 'fr' ? (Object.prototype.hasOwnProperty.call(FR, a) ? FR[a] : b) : b; }
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function icon(d, size, color, sw) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
@@ -521,7 +630,11 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
     }
     return { d: d, k: k, list: list };
   }
-  function WD() { return lang === 'de' ? ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']; }
+  function WD() {
+    if (lang === 'de') return ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+    if (lang === 'fr') return ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  }
 
   function renderFree() {
     var now = new Date(), found = null;
@@ -533,7 +646,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
     }
     var el = document.getElementById('free');
     if (!found) { el.innerHTML = ''; return; }
-    var label = found.k === 0 ? p('Heute noch frei', 'Still free today') : found.k === 1 ? p('Morgen frei', 'Free tomorrow') : p('Am ' + WD()[found.d.getDay()] + ' frei', 'Free on ' + WD()[found.d.getDay()]);
+    var label = found.k === 0 ? p('Heute noch frei', 'Still free today') : found.k === 1 ? p('Morgen frei', 'Free tomorrow') : (lang === 'fr' ? 'Libre ' + WD()[found.d.getDay()] : p('Am ' + WD()[found.d.getDay()] + ' frei', 'Free on ' + WD()[found.d.getDay()]));
     el.innerHTML = '<span class="lbl"><span class="dot" aria-hidden="true"></span>' + esc(label) + '</span>' +
       found.free.map(function (x) { return '<a href="#buchen">' + x.label + '</a>'; }).join('') +
       '<small>' + esc(T[lang].example) + '</small>';
@@ -544,6 +657,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t[el.getAttribute('data-i18n')]; });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = t[el.getAttribute('data-i18n-alt')]; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t[el.getAttribute('data-i18n-aria')]); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
     renderFree();
 
@@ -558,7 +672,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
       return '<a class="info" href="' + i[4] + '"' + ext + '><span class="ring">' + icon(i[0], 28, '#C9A36A', 2) + '</span><span class="t"><span class="l">' + esc(i[1]) + '</span><span class="v">' + esc(i[2]) + '</span><span class="s">' + esc(i[3]) + '</span></span></a>';
     }).join('');
 
-    var w = lang === 'de' ? ['Schnitt', 'Farbe', 'Strähnen', 'Bart', 'Keratin', 'Olaplex', 'Brauen', 'Kinder'] : ['Cuts', 'Colour', 'Highlights', 'Beard', 'Keratin', 'Olaplex', 'Brows', 'Kids'];
+    var w = lang === 'de' ? ['Schnitt', 'Farbe', 'Strähnen', 'Bart', 'Keratin', 'Olaplex', 'Brauen', 'Kinder'] : lang === 'fr' ? ['Coupe', 'Couleur', 'Mèches', 'Barbe', 'Kératine', 'Olaplex', 'Sourcils', 'Enfants'] : ['Cuts', 'Colour', 'Highlights', 'Beard', 'Keratin', 'Olaplex', 'Brows', 'Kids'];
     var mark = '<svg width="18" height="18" viewBox="0 0 40 40" fill="none" stroke="#C9A36A" stroke-width="3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></svg>';
     document.getElementById('marquee').innerHTML = w.concat(w).map(function (x) { return '<span>' + esc(x) + mark + '</span>'; }).join('');
 
@@ -628,6 +742,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
     }).join('');
 
     renderBooking();
+    watch();
   }
 
   document.querySelectorAll('[data-stars]').forEach(function (el) {
@@ -641,11 +756,11 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
   function services() {
     return [
       [p('Adams Ritual', 'Adam’s Ritual'), p('Pflege, heisses Tuch, Kaffee', 'Care, hot towel, coffee'), p('ab CHF ', 'from CHF ') + '65'],
-      [p('Herrenhaarschnitt', 'Men’s haircut'), 'Wash & Cut', p('ab CHF ', 'from CHF ') + '40'],
+      [p('Herrenhaarschnitt', 'Men’s haircut'), p('Wash & Cut', 'Wash & Cut'), p('ab CHF ', 'from CHF ') + '40'],
       [p('Damen Schnitt & Styling', 'Women’s cut & style'), p('Waschen, Schneiden, Föhnen', 'Wash, cut, blow-dry'), p('ab CHF ', 'from CHF ') + '75'],
       [p('Färben', 'Colour'), p('Coloration', 'Full colour'), p('ab CHF ', 'from CHF ') + '80'],
       [p('Strähnen', 'Highlights'), p('Folien', 'Foils'), p('ab CHF ', 'from CHF ') + '120'],
-      ['Keratin', p('Glättung', 'Smoothing'), p('ab CHF ', 'from CHF ') + '200'],
+      [p('Keratin', 'Keratin'), p('Glättung', 'Smoothing'), p('ab CHF ', 'from CHF ') + '200'],
       [p('Bart', 'Beard'), p('Rasieren oder färben', 'Shave or colour'), 'CHF 25'],
       [p('Kinderhaarschnitt', 'Kids’ haircut'), p('bis 12 Jahre', 'up to 12 years'), 'CHF 30']];
   }
@@ -656,8 +771,8 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
       var day = dayList(k, now);
       if (!day || !day.list.some(function (x) { return !x.taken; })) continue;
       var d = day.d;
-      day.wd = k === 0 ? p('Heute', 'Today') : k === 1 ? p('Morgen', 'Tomorrow') : WD()[d.getDay()];
-      day.date = lang === 'de' ? pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' : d.getDate() + ' ' + MON[d.getMonth()];
+      day.wd = k === 0 ? p('Heute', 'Today') : k === 1 ? p('Morgen', 'Tomorrow') : cap(WD()[d.getDay()]);
+      day.date = lang !== 'en' ? pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' : d.getDate() + ' ' + MON[d.getMonth()];
       out.push(day);
     }
     return out;
@@ -665,7 +780,7 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
   function renderBooking() {
     var svc = services(), days = bookingDays();
     var di = Math.min(B.day, Math.max(days.length - 1, 0)), cur = days[di];
-    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
+    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : lang === 'fr' ? ['', 'Que désirez-vous\u202f?', 'Quel horaire vous convient\u202f?', 'Presque fini', 'Réservé'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
     var when = cur ? cur.wd + ', ' + cur.date + p(' um ', ' at ') + B.time + p(' Uhr', '') : '';
     var h = '<div class="bk-top"><div class="bk-brand"><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"><span class="demo">DEMO</span></div>' +
       '<div><h3 class="bk-title">' + titles[B.step] + '</h3><div class="bk-sub">' + (B.step < 4 ? p('Schritt ', 'Step ') + B.step + p(' von 3', ' of 3') : p('Ihr Termin ist bestätigt', 'Your appointment is confirmed')) + '</div></div>' +
@@ -722,6 +837,44 @@ footer{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;g
       renderPage();
     });
   });
+
+  /* Abschnitte gleiten beim Scrollen ein, die Lampen gehen dabei an */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      if (el.parentNode && el.parentNode.classList.contains('rvk')) el.style.transitionDelay = (n++ * 0.09).toFixed(2) + 's';
+      el.classList.add('is-in');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 }) : null;
+  function watch() {
+    document.querySelectorAll('.rv:not(.is-in), .rvk > :not(.is-in)').forEach(function (el) {
+      if (io) io.observe(el); else el.classList.add('is-in');
+    });
+  }
+
+  /* Buchungsleiste auf dem Handy: erscheint nach dem Einstieg, verschwindet bei der Buchung */
+  var dock = document.getElementById('dock');
+  if (io) {
+    var pastHero = false, atBooking = false;
+    var setDock = function () {
+      var show = pastHero && !atBooking;
+      dock.classList.toggle('off', !show);
+      dock.inert = !show;
+    };
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; });
+      setDock();
+    }).observe(document.querySelector('.hero-text .row'));
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { atBooking = e.isIntersecting; });
+      setDock();
+    }, { threshold: 0.2 }).observe(document.querySelector('.phone-wrap'));
+  } else {
+    dock.classList.remove('off');
+  }
 
   renderPage();
 })();
