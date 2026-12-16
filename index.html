@@ -205,6 +205,10 @@ h1 em{color:var(--brass)}
 .err{color:#F0A37E;font-weight:600;font-size:14px}
 .confirm{margin-top:8px;min-height:56px;background:var(--brass);color:var(--ink);border:0;border-radius:999px;font:700 17px Manrope,sans-serif;cursor:pointer}
 .back{min-height:44px;margin-top:6px;background:transparent;border:0;color:var(--brass);font:600 15px Manrope,sans-serif;cursor:pointer}
+.ghost{min-height:52px;margin-top:6px;background:transparent;border:1px solid #5A4A30;border-radius:999px;color:var(--brass);font:700 16px Manrope,sans-serif;cursor:pointer}
+.ghost:hover{border-color:var(--brass)}.ghost.plain{margin-top:0;color:var(--sand)}
+.rule{margin:2px 0 0;font-size:13px;line-height:1.45;color:#8F8576;text-align:center}
+.slot.mine:disabled{background:#2A2216;border-color:var(--brass);color:var(--brass);text-decoration:none}
 .done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:28px}
 .done .ar{font-size:22px;color:var(--brass)}
 .done h4{margin:0;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
@@ -598,7 +602,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     'Durchgestrichene Zeiten sind schon vergeben.': 'Les horaires barrés sont déjà pris.', 'IHR TERMIN': 'VOTRE RENDEZ-VOUS',
     'Vorname und Name': 'Prénom et nom', 'Handynummer': 'Numéro de mobile', 'Bitte beide Felder ausfüllen.': 'Veuillez remplir les deux champs.',
     'Termin bestätigen': 'Confirmer le rendez-vous', 'Bis bald!': 'À bientôt !', 'Der Kaffee steht bereit.': 'Le café vous attend.',
-    'Im echten System kämen jetzt Bestätigung und Erinnerung aufs Handy.': 'Avec le vrai système, confirmation et rappel arriveraient maintenant sur votre mobile.',
+    'In der Bestätigung per SMS oder E-Mail ist ein Link, mit dem Sie den Termin selbst ändern können.': 'La confirmation par SMS ou e-mail contient un lien pour modifier vous-même le rendez-vous.',
+    'Neue Zeit wählen': 'Nouvel horaire', 'Verschoben': 'Déplacé', 'Ihr Termin': 'Votre rendez-vous', 'Abgesagt': 'Annulé',
+    'Termin verschieben': 'Déplacer le rendez-vous', 'Link aus Ihrer Bestätigung': 'Lien de votre confirmation',
+    'Ihr Termin ist abgesagt': 'Votre rendez-vous est annulé', 'Ihr Termin ist verschoben': 'Votre rendez-vous est déplacé',
+    'Bisher: ': 'Actuellement\u00a0: ', ' Ihr Termin': ' votre rendez-vous', 'Neue Zeit gespeichert': 'Nouvel horaire enregistré',
+    'Ihre alte Zeit ist wieder frei für andere.': 'Votre ancien horaire est de nouveau libre.',
+    'Im echten System käme die neue Bestätigung sofort aufs Handy.': 'Avec le vrai système, la nouvelle confirmation arriverait tout de suite sur votre mobile.',
+    'Termin ändern': 'Modifier le rendez-vous', 'Verschieben': 'Déplacer', 'Absagen': 'Annuler',
+    'Online bis 24 Stunden vorher möglich. Danach bitte anrufen: 041 541 10 33.': 'Possible en ligne jusqu’à 24 heures avant. Ensuite, merci d’appeler le 041 541 10 33.',
+    'Schade!': 'Dommage\u202f!', 'Dieser Termin ist abgesagt:': 'Ce rendez-vous est annulé\u00a0:',
+    'Die Zeit ist wieder frei für andere.': 'L’horaire est de nouveau libre pour d’autres.', 'Neuen Termin buchen': 'Prendre un nouveau rendez-vous',
     'Schritt ': 'Étape ', ' von 3': ' sur 3', 'Ihr Termin ist bestätigt': 'Votre rendez-vous est confirmé', ' um ': ' à ', ' Uhr': '',
     'Neue Buchung': 'Nouvelle réservation', '← Zurück': '← Retour', 'Bewertung auf Google': 'Avis Google'
   };
@@ -752,7 +766,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   });
 
   /* Buchungs-Demo */
-  var B = { step: 1, service: 0, day: 0, time: '', name: '', phone: '', missing: false };
+  var B = { step: 1, service: 0, day: 0, time: '', name: '', phone: '', missing: false, mode: 'new', moved: false, booked: null };
+  function resetBooking() { B.step = 1; B.mode = 'new'; B.moved = false; B.booked = null; B.time = ''; B.missing = false; }
   function services() {
     return [
       [p('Adams Ritual', 'Adam’s Ritual'), p('Pflege, heisses Tuch, Kaffee', 'Care, hot towel, coffee'), p('ab CHF ', 'from CHF ') + '65'],
@@ -780,18 +795,27 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   function renderBooking() {
     var svc = services(), days = bookingDays();
     var di = Math.min(B.day, Math.max(days.length - 1, 0)), cur = days[di];
-    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : lang === 'fr' ? ['', 'Que désirez-vous\u202f?', 'Quand venez-vous\u202f?', 'Presque fini', 'Réservé'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
-    var when = cur ? cur.wd + ', ' + cur.date + p(' um ', ' at ') + B.time + p(' Uhr', '') : '';
+    var moving = B.step === 2 && B.mode === 'move';
+    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : lang === 'fr' ? ['', 'Que désirez-vous ?', 'Quand venez-vous ?', 'Presque fini', 'Réservé'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
+    var title = moving ? p('Neue Zeit wählen', 'Pick a new time') : B.step === 4 && B.moved ? p('Verschoben', 'Rescheduled') : B.step === 5 ? p('Ihr Termin', 'Your appointment') : B.step === 6 ? p('Abgesagt', 'Cancelled') : titles[B.step];
+    var sub = moving ? p('Termin verschieben', 'Reschedule') : B.step < 4 ? p('Schritt ', 'Step ') + B.step + p(' von 3', ' of 3') : B.step === 5 ? p('Link aus Ihrer Bestätigung', 'Link from your confirmation') : B.step === 6 ? p('Ihr Termin ist abgesagt', 'Your appointment is cancelled') : B.moved ? p('Ihr Termin ist verschoben', 'Your appointment has been moved') : p('Ihr Termin ist bestätigt', 'Your appointment is confirmed');
+    function whenOf(d, t) { return d ? d.wd + ', ' + d.date + p(' um ', ' at ') + t + p(' Uhr', '') : ''; }
+    var when = whenOf(cur, B.time);
+    var bw = B.booked ? whenOf(days[Math.min(B.booked.day, Math.max(days.length - 1, 0))], B.booked.time) : when;
+    var star = '<rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/>';
     var h = '<div class="bk-top"><div class="bk-brand"><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"><span class="demo">DEMO</span></div>' +
-      '<div><h3 class="bk-title">' + titles[B.step] + '</h3><div class="bk-sub">' + (B.step < 4 ? p('Schritt ', 'Step ') + B.step + p(' von 3', ' of 3') : p('Ihr Termin ist bestätigt', 'Your appointment is confirmed')) + '</div></div>' +
+      '<div><h3 class="bk-title">' + esc(title) + '</h3><div class="bk-sub">' + esc(sub) + '</div></div>' +
       '<div class="bars">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= B.step ? 'fill' : '') + '"></i>'; }).join('') + '</div></div><div class="bk-body">';
     if (B.step === 1) {
       h += svc.map(function (s, i) { return '<button type="button" class="svc' + (i === 0 ? ' hl' : '') + '" data-svc="' + i + '"><span><b>' + esc(s[0]) + '</b><small>' + esc(s[1]) + '</small></span><em>' + esc(s[2]) + '</em></button>'; }).join('');
     } else if (B.step === 2) {
-      h += '<div class="chosen">' + esc(svc[B.service][0]) + '</div><div class="lbl2">' + p('TAG', 'DAY') + '</div><div class="g3">' +
+      h += '<div class="chosen">' + esc(moving ? p('Bisher: ', 'Currently: ') + bw : svc[B.service][0]) + '</div><div class="lbl2">' + p('TAG', 'DAY') + '</div><div class="g3">' +
         days.map(function (d, i) { return '<button type="button" class="day" data-day="' + i + '" aria-pressed="' + (i === di) + '"><small>' + esc(d.wd) + '</small><b>' + esc(d.date) + '</b></button>'; }).join('') +
         '</div><div class="lbl2">' + p('UHRZEIT', 'TIME') + '</div><div class="g4">' +
-        (cur ? cur.list.map(function (t) { return '<button type="button" class="slot" data-time="' + t.label + '"' + (t.taken ? ' disabled aria-label="' + t.label + p(' vergeben', ' taken') + '"' : '') + '>' + t.label + '</button>'; }).join('') : '') +
+        (cur ? cur.list.map(function (t) {
+          if (moving && B.booked && di === B.booked.day && t.label === B.booked.time) return '<button type="button" class="slot mine" disabled aria-label="' + t.label + p(' Ihr Termin', ' your appointment') + '">' + t.label + '</button>';
+          return '<button type="button" class="slot" data-time="' + t.label + '"' + (t.taken ? ' disabled aria-label="' + t.label + p(' vergeben', ' taken') + '"' : '') + '>' + t.label + '</button>';
+        }).join('') : '') +
         '</div><div class="hint">' + p('Durchgestrichene Zeiten sind schon vergeben.', 'Crossed-out times are already taken.') + '</div>';
     } else if (B.step === 3) {
       h += '<div class="sum"><span class="k">' + p('IHR TERMIN', 'YOUR APPOINTMENT') + '</span><strong>' + esc(svc[B.service][0]) + '</strong><span class="w">' + esc(when) + '</span></div>' +
@@ -799,13 +823,25 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
         '<label for="bk-phone">' + p('Handynummer', 'Mobile number') + '</label><input id="bk-phone" type="tel" autocomplete="tel" value="' + esc(B.phone) + '">' +
         (B.missing ? '<div class="err">' + p('Bitte beide Felder ausfüllen.', 'Please fill in both fields.') + '</div>' : '') +
         '<button type="button" class="confirm" data-act="confirm">' + p('Termin bestätigen', 'Confirm appointment') + '</button>';
+    } else if (B.step === 4) {
+      h += '<div class="done"><svg width="104" height="104" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="1">' + star + '<path d="M14.5 20.5l4 4 7-8" stroke-width="2"/></svg>' +
+        '<span class="ar" lang="ar" dir="rtl">شكراً</span><h4>' + (B.moved ? p('Neue Zeit gespeichert', 'New time saved') : p('Bis bald!', 'See you soon!')) + '</h4>' +
+        '<p><strong>' + esc(svc[B.service][0]) + '</strong><br>' + esc(bw) + '<br>Marktgasse 7, Baar</p>' +
+        '<p class="c">' + (B.moved ? p('Ihre alte Zeit ist wieder frei für andere.', 'Your old time is free again for others.') : p('Der Kaffee steht bereit.', 'Your coffee will be ready.')) + '</p>' +
+        '<p class="r">' + (B.moved ? p('Im echten System käme die neue Bestätigung sofort aufs Handy.', 'In the real system, the new confirmation would arrive on your phone right away.') : p('In der Bestätigung per SMS oder E-Mail ist ein Link, mit dem Sie den Termin selbst ändern können.', 'Your text or email confirmation includes a link to change the appointment yourself.')) + '</p></div>' +
+        '<button type="button" class="ghost" data-act="manage">' + p('Termin ändern', 'Change appointment') + '</button>';
+    } else if (B.step === 5) {
+      h += '<div class="sum"><span class="k">' + p('IHR TERMIN', 'YOUR APPOINTMENT') + '</span><strong>' + esc(svc[B.service][0]) + '</strong><span class="w">' + esc(bw) + '</span></div>' +
+        '<button type="button" class="confirm" data-act="move">' + p('Verschieben', 'Reschedule') + '</button>' +
+        '<button type="button" class="ghost plain" data-act="cancel">' + p('Absagen', 'Cancel') + '</button>' +
+        '<p class="rule">' + p('Online bis 24 Stunden vorher möglich. Danach bitte anrufen: 041 541 10 33.', 'Possible online up to 24 hours before. After that, please call 041 541 10 33.') + '</p>';
     } else {
-      h += '<div class="done"><svg width="104" height="104" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="1"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><path d="M14.5 20.5l4 4 7-8" stroke-width="2"/></svg>' +
-        '<span class="ar" lang="ar" dir="rtl">شكراً</span><h4>' + p('Bis bald!', 'See you soon!') + '</h4><p><strong>' + esc(svc[B.service][0]) + '</strong><br>' + esc(when) + '<br>Marktgasse 7, Baar</p>' +
-        '<p class="c">' + p('Der Kaffee steht bereit.', 'Your coffee will be ready.') + '</p>' +
-        '<p class="r">' + p('Im echten System kämen jetzt Bestätigung und Erinnerung aufs Handy.', 'In the real system, a confirmation and reminder would now go to your phone.') + '</p></div>';
+      h += '<div class="done"><svg width="104" height="104" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="1">' + star + '<path d="M16 16l8 8M24 16l-8 8" stroke-width="2"/></svg>' +
+        '<h4>' + p('Schade!', 'Sorry to miss you!') + '</h4><p>' + p('Dieser Termin ist abgesagt:', 'This appointment is cancelled:') + '<br><strong>' + esc(svc[B.service][0]) + '</strong><br>' + esc(bw) + '</p>' +
+        '<p class="c">' + p('Die Zeit ist wieder frei für andere.', 'The time is free again for others.') + '</p></div>' +
+        '<button type="button" class="confirm" data-act="restart">' + p('Neuen Termin buchen', 'Book a new appointment') + '</button>';
     }
-    if (B.step > 1) h += '<button type="button" class="back" data-act="back">' + (B.step === 4 ? p('Neue Buchung', 'New booking') : p('← Zurück', '← Back')) + '</button>';
+    if (B.step > 1 && B.step < 6) h += '<button type="button" class="back" data-act="back">' + (B.step === 4 ? p('Neue Buchung', 'New booking') : p('← Zurück', '← Back')) + '</button>';
     h += '</div>';
     document.getElementById('booking').innerHTML = h;
   }
@@ -814,13 +850,28 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   bk.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b || b.disabled) return;
-    var stepBefore = B.step;
+    var stepBefore = B.step, act = b.getAttribute('data-act');
     if (b.hasAttribute('data-svc')) { B.service = +b.getAttribute('data-svc'); B.step = 2; }
     else if (b.hasAttribute('data-day')) { B.day = +b.getAttribute('data-day'); }
-    else if (b.hasAttribute('data-time')) { B.time = b.getAttribute('data-time'); B.step = 3; }
-    else if (b.getAttribute('data-act') === 'confirm') {
-      if (B.name.trim() && B.phone.trim()) { B.step = 4; B.missing = false; } else { B.missing = true; }
-    } else if (b.getAttribute('data-act') === 'back') { B.step = B.step === 4 ? 1 : B.step - 1; B.missing = false; }
+    else if (b.hasAttribute('data-time')) {
+      B.time = b.getAttribute('data-time');
+      if (B.mode === 'move') { B.booked = { day: B.day, time: B.time }; B.mode = 'new'; B.moved = true; B.step = 4; }
+      else B.step = 3;
+    }
+    else if (act === 'confirm') {
+      if (B.name.trim() && B.phone.trim()) { B.step = 4; B.missing = false; B.moved = false; B.booked = { day: B.day, time: B.time }; } else { B.missing = true; }
+    }
+    else if (act === 'manage') { B.step = 5; }
+    else if (act === 'move') { B.mode = 'move'; B.day = B.booked.day; B.step = 2; }
+    else if (act === 'cancel') { B.step = 6; }
+    else if (act === 'restart') { resetBooking(); }
+    else if (act === 'back') {
+      if (B.step === 4) resetBooking();
+      else if (B.step === 5) B.step = 4;
+      else if (B.step === 2 && B.mode === 'move') { B.mode = 'new'; B.step = 5; B.day = B.booked.day; B.time = B.booked.time; }
+      else B.step -= 1;
+      B.missing = false;
+    }
     else return;
     renderBooking();
     if (B.step !== stepBefore) bk.scrollTop = 0;
