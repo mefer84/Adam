@@ -172,9 +172,9 @@ h1 em{color:var(--brass)}
 .note{margin:0;font-size:14px;color:#5E5547}
 .phone-wrap{flex:0 1 414px;min-width:0;display:flex;justify-content:center;margin:0 auto}
 .phone{width:414px;padding:12px;border-radius:56px;background:#000;box-shadow:0 30px 70px rgba(18,16,14,.35)}
-.screen{width:390px;height:844px;border-radius:44px;overflow:auto;background:var(--ink);color:var(--sand);font-size:16px;line-height:1.5}
+.screen{width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--ink);color:var(--sand);font-size:16px;line-height:1.5}
 @media (max-width:520px){.phone{transform:scale(.8);transform-origin:top center;margin:0 -41px -174px}}
-.bk-top{padding:52px 22px 18px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
+.bk-top{padding:48px 22px 18px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
 .bk-brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .bk-brand img{display:block;height:36px;width:auto}
 .demo{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--brass);border:1px solid #5A4A30;border-radius:999px;padding:4px 10px}
@@ -182,8 +182,8 @@ h1 em{color:var(--brass)}
 .bk-sub{font-size:14px;color:var(--muted);margin-top:4px}
 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .bars i{height:3px;border-radius:3px;background:var(--line)}.bars i.fill{background:var(--brass)}
-.bk-body{padding:20px 22px 28px;display:flex;flex-direction:column;gap:10px}
-.svc{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;font:inherit;color:var(--sand);text-align:left;cursor:pointer}
+.bk-body{padding:20px 22px 28px;display:flex;flex-direction:column;gap:8px}
+.svc{min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:9px 18px;font:inherit;color:var(--sand);text-align:left;cursor:pointer}
 .svc.hl{background:#241E16;border-color:var(--brass)}
 .svc:hover{border-color:#8A6A35}
 .svc b{display:block;font-size:16px;font-weight:600}.svc small{display:block;font-size:13px;color:var(--muted)}
@@ -191,7 +191,7 @@ h1 em{color:var(--brass)}
 .chosen{background:var(--card);border-radius:14px;padding:10px 16px;font-size:14px;color:var(--soft)}
 .lbl2{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted);padding-top:8px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .day,.slot{min-height:46px;border-radius:12px;font:600 14px Manrope,sans-serif;cursor:pointer;background:var(--card);color:var(--sand);border:1px solid var(--line)}
 .day{min-height:66px}.day small{display:block;font-size:13px;font-weight:600}.day b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
 .day[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
@@ -780,7 +780,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   function renderBooking() {
     var svc = services(), days = bookingDays();
     var di = Math.min(B.day, Math.max(days.length - 1, 0)), cur = days[di];
-    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : lang === 'fr' ? ['', 'Que désirez-vous\u202f?', 'Quel horaire vous convient\u202f?', 'Presque fini', 'Réservé'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
+    var titles = lang === 'de' ? ['', 'Was darf es sein?', 'Wann passt es?', 'Fast geschafft', 'Gebucht'] : lang === 'fr' ? ['', 'Que désirez-vous\u202f?', 'Quand venez-vous\u202f?', 'Presque fini', 'Réservé'] : ['', 'What would you like?', 'When suits you?', 'Almost done', 'Booked'];
     var when = cur ? cur.wd + ', ' + cur.date + p(' um ', ' at ') + B.time + p(' Uhr', '') : '';
     var h = '<div class="bk-top"><div class="bk-brand"><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"><span class="demo">DEMO</span></div>' +
       '<div><h3 class="bk-title">' + titles[B.step] + '</h3><div class="bk-sub">' + (B.step < 4 ? p('Schritt ', 'Step ') + B.step + p(' von 3', ' of 3') : p('Ihr Termin ist bestätigt', 'Your appointment is confirmed')) + '</div></div>' +
