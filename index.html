@@ -170,10 +170,19 @@ h1 em{color:var(--brass)}
 .step .n{font-family:var(--serif);font-size:34px;color:var(--dbrass);line-height:1;width:32px;flex:none}
 .step strong{display:block;font-size:19px}.step .st{color:#5E5547}
 .note{margin:0;font-size:14px;color:#5E5547}
+.note a{color:var(--dbrass);font-weight:700}
 .phone-wrap{flex:0 1 414px;min-width:0;display:flex;justify-content:center;margin:0 auto}
 .phone{width:414px;padding:12px;border-radius:56px;background:#000;box-shadow:0 30px 70px rgba(18,16,14,.35)}
 .screen{width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--ink);color:var(--sand);font-size:16px;line-height:1.5}
 @media (max-width:520px){.phone{transform:scale(.8);transform-origin:top center;margin:0 -41px -174px}}
+/* Echte Buchung (Setmore) im Handy-Rahmen */
+.screen.live{display:flex;flex-direction:column;background:#fff}
+.live-top{flex:none;height:62px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:var(--ink);border-bottom:1px solid var(--line)}
+.live-top img{display:block;height:26px;width:auto}
+.screen.live iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff}
+.live-bot{flex:none;height:26px;display:flex;align-items:center;justify-content:center;background:var(--ink)}
+.live-bot i{width:120px;height:5px;border-radius:3px;background:#3A342C}
+@media (max-width:520px){.phone.live-ph{transform:none;margin:0;width:100%;padding:8px;border-radius:38px}.live-ph .screen{width:100%;height:680px;height:min(760px,calc(100svh - 110px));border-radius:30px}.live-top{height:54px;padding-bottom:10px}}
 .bk-top{padding:48px 22px 18px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
 .bk-brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .bk-brand img{display:block;height:36px;width:auto}
@@ -396,7 +405,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="bookLabel">03 — Online-Termin</span></div>
 <h2 class="h2"><span data-i18n="bookH2a">Termin buchen.</span><br><em data-i18n="bookH2b">Ohne Anruf.</em></h2>
 <div class="steps" id="steps"></div>
-<p class="note" data-i18n="demoNote">Zum Ausprobieren. Demo, es wird nichts gesendet.</p>
+<p class="note" id="bk-note" data-i18n="demoNote">Zum Ausprobieren. Demo, es wird nichts gesendet.</p>
 </div>
 <div class="phone-wrap rv"><div class="phone"><div class="screen" id="booking" aria-live="polite"></div></div></div>
 </div>
@@ -470,6 +479,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <script>
 (function () {
   var MAPS = 'https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6';
+  /* Buchungsseite bei Setmore. Leer lassen ('') zeigt wieder die Demo. */
+  var SETMORE = 'https://fakechspe.setmore.com';
   var T = {
     de: {
       banner: 'Entwurf · Neue Website für Adam Coiffeur',
@@ -613,6 +624,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     'Online bis 24 Stunden vorher möglich. Danach bitte anrufen: 041 541 10 33.': 'Possible en ligne jusqu’à 24 heures avant. Ensuite, merci d’appeler le 041 541 10 33.',
     'Schade!': 'Dommage\u202f!', 'Dieser Termin ist abgesagt:': 'Ce rendez-vous est annulé\u00a0:',
     'Die Zeit ist wieder frei für andere.': 'L’horaire est de nouveau libre pour d’autres.', 'Neuen Termin buchen': 'Prendre un nouveau rendez-vous',
+    'Rund um die Uhr buchbar': 'Réservable 24 h/24', 'Freie Zeiten ansehen': 'Voir les horaires libres',
+    'Echte Buchung: Die Bestätigung kommt sofort per Mail.': 'Réservation réelle : la confirmation arrive aussitôt par e-mail.',
+    'In neuem Fenster öffnen': 'Ouvrir dans une nouvelle fenêtre', 'Termin buchen bei Adam Coiffeur': 'Prendre rendez-vous chez Adam Coiffeur',
     'Schritt ': 'Étape ', ' von 3': ' sur 3', 'Ihr Termin ist bestätigt': 'Votre rendez-vous est confirmé', ' um ': ' à ', ' Uhr': '',
     'Neue Buchung': 'Nouvelle réservation', '← Zurück': '← Retour', 'Bewertung auf Google': 'Avis Google'
   };
@@ -651,6 +665,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   }
 
   function renderFree() {
+    if (SETMORE) {
+      document.getElementById('free').innerHTML = '<span class="lbl"><span class="dot" aria-hidden="true"></span>' + esc(p('Rund um die Uhr buchbar', 'Bookable around the clock')) + '</span>' +
+        '<a href="#buchen">' + esc(p('Freie Zeiten ansehen', 'See free times')) + '</a>';
+      return;
+    }
     var now = new Date(), found = null;
     for (var k = 0; k < 8 && !found; k++) {
       var day = dayList(k, now);
@@ -792,7 +811,25 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     }
     return out;
   }
+  function liveSrc() { return SETMORE.replace(/[?#].*$/, '').replace(/\/+$/, '') + '/' + lang; }
+  function renderLive() {
+    var src = liveSrc();
+    document.getElementById('bk-note').innerHTML = esc(p('Echte Buchung: Die Bestätigung kommt sofort per Mail.', 'Real booking: your confirmation arrives by email right away.')) +
+      ' <a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(p('In neuem Fenster öffnen', 'Open in a new window')) + '&nbsp;↗</a>';
+    var frame = bk.querySelector('iframe');
+    if (!frame) {
+      bk.classList.add('live');
+      bk.parentNode.classList.add('live-ph');
+      bk.removeAttribute('aria-live');
+      bk.innerHTML = '<div class="live-top"><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"></div>' +
+        '<iframe loading="lazy" allow="web-share; payment"></iframe><div class="live-bot" aria-hidden="true"><i></i></div>';
+      frame = bk.querySelector('iframe');
+    }
+    frame.title = p('Termin buchen bei Adam Coiffeur', 'Book an appointment at Adam Coiffeur');
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+  }
   function renderBooking() {
+    if (SETMORE) { renderLive(); return; }
     var svc = services(), days = bookingDays();
     var di = Math.min(B.day, Math.max(days.length - 1, 0)), cur = days[di];
     var moving = B.step === 2 && B.mode === 'move';
@@ -905,6 +942,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       if (io) io.observe(el); else el.classList.add('is-in');
     });
   }
+
+  /* Mit echter Buchung springt «Termin buchen» auf dem Handy direkt zum Buchungsfenster */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#buchen"]');
+    if (!a || !SETMORE || !window.matchMedia('(max-width:760px)').matches) return;
+    e.preventDefault();
+    /* offsetTop statt getBoundingClientRect: das Einblenden verschiebt das Fenster noch um 30px */
+    var y = 0;
+    for (var el = document.querySelector('.phone-wrap'); el; el = el.offsetParent) y += el.offsetTop;
+    window.scrollTo({ top: y - 12 });
+  });
 
   /* Buchungsleiste auf dem Handy: erscheint nach dem Einstieg, verschwindet bei der Buchung */
   var dock = document.getElementById('dock');
