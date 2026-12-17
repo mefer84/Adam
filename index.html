@@ -176,13 +176,37 @@ h1 em{color:var(--brass)}
 .screen{width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--ink);color:var(--sand);font-size:16px;line-height:1.5}
 @media (max-width:520px){.phone{transform:scale(.8);transform-origin:top center;margin:0 -41px -174px}}
 /* Echte Buchung (Setmore) im Handy-Rahmen */
-.screen.live{display:flex;flex-direction:column;background:#fff}
-.live-top{flex:none;height:62px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:var(--ink);border-bottom:1px solid var(--line)}
-.live-top img{display:block;height:26px;width:auto}
+.screen.live{display:flex;flex-direction:column;background:var(--ink)}
+.lv-head{flex:none;padding:46px 18px 10px;display:flex;flex-direction:column;gap:2px}
+.lv-head .s{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.lv-head .t{font-family:var(--serif);font-size:32px;line-height:1.1;color:var(--sand)}
+.lv-tabs{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 14px;border-bottom:1px solid var(--line)}
+.lv-tab{flex:1 1 auto;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid #6B5634;background:#2E2417;color:#E2C48E;font:700 14px/1.2 Manrope,sans-serif;cursor:pointer}
+.lv-tab:hover{border-color:var(--brass)}
+.lv-tab[aria-selected="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.lv-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.lv-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:#16130F;color:var(--sand);font:inherit;text-align:left}
+.lv-row:nth-child(even){background:#251E15}
+button.lv-row{cursor:pointer}button.lv-row:hover{background:#30261A}
+.lv-row .nm{flex:1;min-width:0}
+.lv-row b{display:block;font-size:15.5px;line-height:1.3}
+.lv-row .m{display:block;font-size:13px;color:var(--muted)}
+.lv-row svg{flex:none;color:var(--brass)}
+.lv-multi{display:block;padding:12px 18px}
+.lv-lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.lv-len{min-height:42px;padding:4px;border-radius:10px;border:1px solid #5A4A30;background:var(--ink);color:var(--sand);font:600 13px/1.25 Manrope,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lv-len:hover{border-color:var(--brass)}
+.lv-len b{font-size:13px;color:var(--brass)}
+.lv-bar{flex:none;display:flex;align-items:center;gap:10px;padding:44px 12px 10px;border-bottom:1px solid var(--line)}
+.lv-back{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid #6B5634;background:#2E2417;color:#E2C48E;font:700 14px Manrope,sans-serif;cursor:pointer}
+.lv-back:hover{border-color:var(--brass)}
+.lv-sel{min-width:0;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.lv-sel b{display:block;font-size:14px;color:var(--sand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .screen.live iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:#fff}
+.lv-tab:focus-visible,.lv-row:focus-visible,.lv-len:focus-visible,.lv-back:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .live-bot{flex:none;height:26px;display:flex;align-items:center;justify-content:center;background:var(--ink)}
 .live-bot i{width:120px;height:5px;border-radius:3px;background:#3A342C}
-@media (max-width:520px){.phone.live-ph{transform:none;margin:0;width:100%;padding:8px;border-radius:38px}.live-ph .screen{width:100%;height:680px;height:min(760px,calc(100svh - 110px));border-radius:30px}.live-top{height:54px;padding-bottom:10px}}
+@media (max-width:520px){.phone.live-ph{transform:none;margin:0;width:100%;padding:8px;border-radius:38px}.live-ph .screen{width:100%;height:680px;height:min(760px,calc(100svh - 110px));border-radius:30px}.lv-head{padding-top:26px}.lv-bar{padding-top:22px}.lv-tab{font-size:13px;padding:8px 10px}}
 .bk-top{padding:48px 22px 18px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
 .bk-brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .bk-brand img{display:block;height:36px;width:auto}
@@ -628,7 +652,16 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     'Echte Buchung: Die Bestätigung kommt sofort per Mail.': 'Réservation réelle : la confirmation arrive aussitôt par e-mail.',
     'In neuem Fenster öffnen': 'Ouvrir dans une nouvelle fenêtre', 'Termin buchen bei Adam Coiffeur': 'Prendre rendez-vous chez Adam Coiffeur',
     'Schritt ': 'Étape ', ' von 3': ' sur 3', 'Ihr Termin ist bestätigt': 'Votre rendez-vous est confirmé', ' um ': ' à ', ' Uhr': '',
-    'Neue Buchung': 'Nouvelle réservation', '← Zurück': '← Retour', 'Bewertung auf Google': 'Avis Google'
+    'Neue Buchung': 'Nouvelle réservation', '← Zurück': '← Retour', 'Bewertung auf Google': 'Avis Google',
+    'Herren': 'Hommes', 'Damen': 'Femmes', 'Kinder & Senioren': 'Enfants & seniors',
+    'Keratin & Pflege': 'Kératine & soins', 'Cut & Go': 'Cut & Go', 'Waschen & Schneiden': 'Shampoing & coupe',
+    'Waschen, Schneiden & Föhnen mit Kopfmassage': 'Shampoing, coupe & brushing avec massage crânien', 'Haare färben': 'Coloration', 'Waschen, Schneiden & Styling': 'Shampoing, coupe & coiffage',
+    'Kinderhaarschnitt bis 12 Jahre': 'Coupe enfant jusqu’à 12 ans', 'Jugendliche 12–18: Waschen, Schneiden & Styling': 'Ados 12–18 ans : shampoing, coupe & coiffage', 'Senioren: Damen & Herren': 'Seniors : femmes & hommes',
+    'Olaplex mit Kopfmassage': 'Olaplex avec massage crânien', 'Augenbrauen zupfen oder färben': 'Sourcils : épilation ou teinture', 'Augenbrauen zupfen & färben': 'Sourcils : épilation & teinture',
+    'Augenbrauen fädeln': 'Sourcils au fil', 'Kurz': 'Court', 'Mittel': 'Mi-long',
+    'Lang': 'Long', 'Min.': 'min', 'Preis nach Haarlänge': 'Prix selon la longueur',
+    'Schritt 1 von 2': 'Étape 1 sur 2', 'Was darf es sein?': 'Que désirez-vous ?', 'Leistungen': 'Prestations',
+    'Zurück': 'Retour', 'Leistung ändern': 'Changer de prestation', 'Schritt 2 von 2: Datum & Zeit': 'Étape 2 sur 2 : date & heure',
   };
 
   var lang = 'de';
@@ -811,22 +844,117 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     }
     return out;
   }
-  function liveSrc() { return SETMORE.replace(/[?#].*$/, '').replace(/\/+$/, '') + '/' + lang; }
+  /* Leistungen bei Setmore: [Minuten, CHF, Setmore-ID]. Mehrere Einträge = kurz / mittel / lang */
+  var SM_STAFF = '9061fa84-4a80-4346-8ead-e60372576e51';
+  function L(de, en) { return { de: de, en: en }; }
+  var SM = [
+    { t: L('Herren', 'Men'), rows: [
+      { n: L('Cut & Go', 'Cut & Go'), o: [[30, 40, 'b7a7730b-8c34-4df9-ae31-f7206ef2452a']] },
+      { n: L('Waschen & Schneiden', 'Wash & cut'), o: [[40, 50, '61eec2e9-e78c-4fa2-be02-23a5c07d13f9']] },
+      { n: L('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage'), o: [[45, 60, '73480220-4e88-4242-b6d4-2a65993b4451']] },
+      { n: L('Haare färben', 'Hair colour'), o: [[45, 65, 'c50821fd-3870-4a8a-9d39-71fc609c9feb']] },
+      { n: L('Bart rasieren', 'Beard shave'), o: [[20, 25, 'b1fabca0-15f4-4d90-81d1-2ad51890eca6']] },
+      { n: L('Bart färben', 'Beard colour'), o: [[20, 25, 'ee94c1cc-27bd-4853-98c5-f999771164c5']] }
+    ] },
+    { t: L('Damen', 'Women'), rows: [
+      { n: L('Waschen, Schneiden & Styling', 'Wash, cut & style'), o: [[45, 75, '66ed1363-dc36-4fd2-9fb6-d42cf130e552'], [60, 80, 'f17826cb-e1a6-4b4b-9ee2-5f47d27dc5df'], [75, 90, '3f3d2cf6-613c-49bd-9fad-3bd3c9e68433']] },
+      { n: L('Waschen & Föhnen', 'Wash & blow-dry'), o: [[30, 55, 'a7778318-fc23-4be9-977a-1bc4e94fd1ac'], [45, 65, '2305ba7a-38e5-4b86-ade3-cb1d6e2ac075'], [60, 75, '7f9fa349-e51d-47a1-bb84-288af63fe549']] },
+      { n: L('Färben', 'Colour'), o: [[60, 80, '6bf94fc7-178a-4cd2-8872-aaa0dd35bb77'], [75, 90, 'a1543692-d6c5-4d2c-8c62-72f690b1dcfc'], [90, 100, '64a3de6d-0c42-490d-abae-8ec2e1684007']] },
+      { n: L('Strähnen (Folien)', 'Highlights (foils)'), o: [[90, 120, '889640cb-9046-4cb6-9044-a456b031a94c'], [120, 155, '1ef96ac9-d423-4e81-a96a-d9ab4996a384'], [150, 195, '1480ff57-cc1b-4f47-b8a2-f7416f493261']] },
+      { n: L('Dauerwelle', 'Perm'), o: [[90, 100, '50d38217-5e88-412c-adc1-ab553d09c0fc'], [105, 130, '6f1dd960-1151-405d-a473-c9ec8485d16d'], [120, 150, '0ded89cd-deab-4809-b2fd-a1cf53ec2019']] }
+    ] },
+    { t: L('Kinder & Senioren', 'Kids & seniors'), rows: [
+      { n: L('Kinderhaarschnitt bis 12 Jahre', 'Kids\u2019 cut up to 12'), o: [[30, 30, '18e9d014-6858-4288-8b33-d96f4b552dc4']] },
+      { n: L('Jugendliche 12–18: Waschen, Schneiden & Styling', 'Teens 12–18: wash, cut & style'), o: [[30, 35, 'a650360e-609b-4fc8-b23b-da61e56a8f13']] },
+      { n: L('Senioren: Damen & Herren', 'Seniors: women & men'), o: [[30, 35, '89be15b1-a0e7-49c0-9f32-5d7131a8ef41']] }
+    ] },
+    { t: L('Keratin & Pflege', 'Keratin & care'), rows: [
+      { n: L('Keratin', 'Keratin'), o: [[120, 200, '08210b2d-3f0f-451c-9461-f4bd2ac8e988'], [150, 300, '0cfd66b0-2438-40ba-a270-735e8d4a7725'], [180, 400, '21c53827-559f-4cc0-8a82-6c64062e888c']] },
+      { n: L('Hair Botox', 'Hair Botox'), o: [[120, 200, '67f17e8a-3337-44b0-a20b-1bf95bcadc25']] },
+      { n: L('Olaplex mit Kopfmassage', 'Olaplex with head massage'), o: [[30, 25, '6e572366-098e-4425-a5fa-2d0b02129284']] },
+      { n: L('Gesichtsreinigung', 'Facial cleansing'), o: [[45, 80, '524d29d3-c29d-47db-a083-7d75678f2aa6']] }
+    ] },
+    { t: L('Brauen & Wimpern', 'Brows & lashes'), rows: [
+      { n: L('Augenbrauen zupfen oder färben', 'Brows: pluck or tint'), o: [[15, 18, 'b7192332-dd89-4698-aa00-0f2c9d3925b0']] },
+      { n: L('Augenbrauen zupfen & färben', 'Brows: pluck & tint'), o: [[30, 32, '63b946e2-5f76-4075-9c53-94637ce1b18f']] },
+      { n: L('Augenbrauen fädeln', 'Brow threading'), o: [[15, 20, 'b0a6cdc9-7d33-4eab-9472-8b3a164fff93']] },
+      { n: L('Wimpern färben', 'Lash tint'), o: [[20, 25, '2f7ffdc7-e032-42b9-a5fc-8b236ab5226e']] }
+    ] }
+  ];
+  var LV = { cat: 0, sel: null };
+  var CHEV = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  function tx(o) { return p(o.de, o.en); }
+  function lens() { return [p('Kurz', 'Short'), p('Mittel', 'Medium'), p('Lang', 'Long')]; }
+  function meta(o) { return o[0] + ' ' + p('Min.', 'min') + ' · CHF ' + o[1]; }
+  function selInfo() {
+    var x = LV.sel, row = SM[x.c].rows[x.r], o = row.o[x.k];
+    return { name: tx(row.n) + (row.o.length > 1 ? ' – ' + lens()[x.k] : ''), o: o };
+  }
+  function smBase() { return SETMORE.replace(/[?#].*$/, '').replace(/\/+$/, '') + '/' + lang; }
+  function liveSrc() {
+    var id = LV.sel ? selInfo().o[2] : '';
+    return id ? smBase() + '/book?step=time-slot&products=' + id + '&type=service&staff=' + SM_STAFF + '&staffSelected=true' : smBase();
+  }
   function renderLive() {
-    var src = liveSrc();
     document.getElementById('bk-note').innerHTML = esc(p('Echte Buchung: Die Bestätigung kommt sofort per Mail.', 'Real booking: your confirmation arrives by email right away.')) +
-      ' <a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(p('In neuem Fenster öffnen', 'Open in a new window')) + '&nbsp;↗</a>';
-    var frame = bk.querySelector('iframe');
-    if (!frame) {
+      ' <a href="' + esc(liveSrc()) + '" target="_blank" rel="noopener">' + esc(p('In neuem Fenster öffnen', 'Open in a new window')) + '&nbsp;↗</a>';
+    if (!bk.classList.contains('live')) {
       bk.classList.add('live');
       bk.parentNode.classList.add('live-ph');
       bk.removeAttribute('aria-live');
-      bk.innerHTML = '<div class="live-top"><img src="img/logo.png" alt="Adam Coiffeur" width="253" height="60"></div>' +
-        '<iframe loading="lazy" allow="web-share; payment"></iframe><div class="live-bot" aria-hidden="true"><i></i></div>';
+    }
+    var bot = '<div class="live-bot" aria-hidden="true"><i></i></div>';
+    if (!LV.sel) {
+      var cat = SM[LV.cat], html = '<div class="lv-head"><span class="s">' + esc(p('Schritt 1 von 2', 'Step 1 of 2')) + '</span><span class="t">' + esc(p('Was darf es sein?', 'What would you like?')) + '</span></div>';
+      html += '<div class="lv-tabs" role="tablist" aria-label="' + esc(p('Leistungen', 'Services')) + '">' + SM.map(function (c, i) {
+        return '<button type="button" class="lv-tab" role="tab" aria-selected="' + (i === LV.cat) + '" data-lcat="' + i + '">' + esc(tx(c.t)) + '</button>';
+      }).join('') + '</div><div class="lv-list" role="tabpanel">';
+      html += cat.rows.map(function (row, r) {
+        if (row.o.length === 1) {
+          return '<button type="button" class="lv-row" data-lsel="' + LV.cat + ',' + r + ',0"><span class="nm"><b>' + esc(tx(row.n)) + '</b><span class="m">' + esc(meta(row.o[0])) + '</span></span>' + CHEV + '</button>';
+        }
+        return '<div class="lv-row lv-multi"><b>' + esc(tx(row.n)) + '</b><div class="lv-lens">' +
+          row.o.map(function (o, k) {
+            return '<button type="button" class="lv-len" data-lsel="' + LV.cat + ',' + r + ',' + k + '" aria-label="' + esc(tx(row.n) + ', ' + lens()[k] + ', ' + meta(o)) + '"><span>' + esc(lens()[k]) + '</span><b>CHF ' + o[1] + '</b></button>';
+          }).join('') + '</div></div>';
+      }).join('') + '</div>';
+      bk.innerHTML = html + bot;
+      return;
+    }
+    var info = selInfo(), src = liveSrc(), frame = bk.querySelector('iframe');
+    if (!frame) {
+      bk.innerHTML = '<div class="lv-bar"><button type="button" class="lv-back" data-lback="1">← <span></span></button><span class="lv-sel"></span></div><iframe allow="web-share; payment"></iframe>' + bot;
       frame = bk.querySelector('iframe');
     }
+    bk.querySelector('.lv-back span').textContent = p('Zurück', 'Back');
+    bk.querySelector('.lv-back').setAttribute('aria-label', p('Leistung ändern', 'Change service'));
+    bk.querySelector('.lv-sel').innerHTML = '<b>' + esc(info.name) + '</b>' + esc(p('Schritt 2 von 2: Datum & Zeit', 'Step 2 of 2: date & time')) + ' · CHF ' + info.o[1];
     frame.title = p('Termin buchen bei Adam Coiffeur', 'Book an appointment at Adam Coiffeur');
     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+  }
+  function liveClick(e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-lcat')) {
+      LV.cat = +b.getAttribute('data-lcat');
+      renderLive();
+      bk.querySelector('.lv-tab[aria-selected="true"]').focus();
+    } else if (b.hasAttribute('data-lsel')) {
+      var a = b.getAttribute('data-lsel').split(',');
+      LV.sel = { c: +a[0], r: +a[1], k: +a[2] };
+      renderLive();
+      bk.querySelector('.lv-back').focus({ preventScroll: true });
+      if (window.matchMedia('(max-width:760px)').matches) {
+        var y = 0;
+        for (var el = document.querySelector('.phone-wrap'); el; el = el.offsetParent) y += el.offsetTop;
+        window.scrollTo({ top: y - 12 });
+      }
+    } else if (b.hasAttribute('data-lback')) {
+      LV.sel = null;
+      renderLive();
+      var t = bk.querySelector('.lv-tab[aria-selected="true"]');
+      if (t) t.focus();
+    }
   }
   function renderBooking() {
     if (SETMORE) { renderLive(); return; }
@@ -885,6 +1013,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
   var bk = document.getElementById('booking');
   bk.addEventListener('click', function (e) {
+    if (SETMORE) { liveClick(e); return; }
     var b = e.target.closest('button');
     if (!b || b.disabled) return;
     var stepBefore = B.step, act = b.getAttribute('data-act');
