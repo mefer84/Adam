@@ -896,8 +896,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     return id ? smBase() + '/book?step=time-slot&products=' + id + '&type=service&staff=' + SM_STAFF + '&staffSelected=true' : smBase();
   }
   function renderLive() {
-    document.getElementById('bk-note').innerHTML = esc(p('Echte Buchung: Die Bestätigung kommt sofort per Mail.', 'Real booking: your confirmation arrives by email right away.')) +
-      ' <a href="' + esc(liveSrc()) + '" target="_blank" rel="noopener">' + esc(p('In neuem Fenster öffnen', 'Open in a new window')) + '&nbsp;↗</a>';
+    document.getElementById('bk-note').hidden = true;
     if (!bk.classList.contains('live')) {
       bk.classList.add('live');
       bk.parentNode.classList.add('live-ph');
