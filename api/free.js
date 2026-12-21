@@ -4,9 +4,9 @@
 // Funktion { ok: false } und die Startseite zeigt wieder «Rund um die Uhr buchbar».
 
 const URL_GQL = 'https://cbphandlers.setmore.com/handlers/graphql';
-const COMPANY = 'd893dd6c-0b55-452c-9a66-8c44cfe47585';
-const STAFF = '9061fa84-4a80-4346-8ead-e60372576e51';
-const SERVICE = 'b7a7730b-8c34-4df9-ae31-f7206ef2452a'; // Cut & Go, 30 Min.
+const COMPANY = 'a3abbc60-21d5-4bfb-adab-1ce9a756d127';
+const STAFF = '08308065-59b3-4e54-ac9f-aff65c8e098b';
+const SERVICE = 'f11aae64-1683-4cf9-999f-b702a5149970'; // Cut & Go, 30 Min.
 const MINS = 30;
 const TZ = 'Europe/Zurich';
 const GAP_MS = 60 * 60 * 1000; // gezeigte Zeiten mindestens 1 Std. auseinander
@@ -46,7 +46,7 @@ async function handler(req, res) {
     const timer = setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(URL_GQL, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', origin: 'https://fakechspe.setmore.com', referer: 'https://fakechspe.setmore.com/' },
+      headers: { 'content-type': 'application/json', origin: 'https://adamcoiffeurbaar.setmore.com', referer: 'https://adamcoiffeurbaar.setmore.com/' },
       body: JSON.stringify(body),
       signal: ctl.signal,
     });
