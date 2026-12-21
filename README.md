@@ -9,3 +9,7 @@ Statische Website (eine `index.html` und der Ordner `img/`), Deutsch, Französis
 - Vor dem Livegang gehört Setmore in die Datenschutzerklärung, weil die Buchung über Setmore läuft.
 - Die Note und die Anzahl der Google-Bewertungen sind noch Platzhalter.
 - Die Seite ist für Suchmaschinen gesperrt (`noindex`), solange sie ein Entwurf ist.
+
+- Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`).
+- Die Schriften liegen im Ordner `fonts` (SIL Open Font License), es gibt keine Anfragen an Google Fonts.
+- Der Block «Adams Ritual» ist ausgeblendet (`hidden`), bis Angebot und Preise mit Adam geklärt sind.

@@ -9,12 +9,11 @@
 <meta name="description" content="Coiffeur für Damen, Herren und Kinder an der Marktgasse 7 in Baar. Online Termin buchen.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Reem+Kufi:wght@500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ink:#12100E;--sand:#F1E9DC;--brass:#C9A36A;--line:#2B2620;--card:#1C1915;--muted:#A39886;--soft:#CFC4B3;--dbrass:#74572A;--serif:'Instrument Serif',Georgia,serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--sand);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
 img{max-width:100%;height:auto}
@@ -411,7 +410,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <div id="ladies"></div>
 </div>
 <div class="cats rvk" id="cats"></div>
-<div class="ritual rv" id="ritual">
+<!-- Adams Ritual: ausgeblendet, bis Angebot und Preise mit Adam geklärt sind -->
+<div class="ritual rv" id="ritual" hidden>
 <img src="img/ritual.jpg" alt="Adam bei einer Pflegebehandlung, der Kunde entspannt mit Wattepads auf den Augen" data-i18n-alt="altRitual" width="725" height="901">
 <div class="ritual-text">
 <div class="eb" data-i18n="ritualLabel">Unser Ritual</div>
@@ -454,7 +454,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <div class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
 <div class="head-row rv" style="gap:24px 40px">
 <div><div class="eyebrow"><svg class="lampi" width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="13" stroke="#8A6A35" stroke-width="1" stroke-dasharray="2 1.5"/><circle class="lh" cx="13" cy="25" r="13" fill="url(#acLg)"/><rect x="10.5" y="12" width="5" height="4" rx="1.2" fill="#9C7A3E"/><circle cx="13" cy="25" r="8.5" fill="url(#acLb)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLq)"/><circle cx="13" cy="25" r="8.5" fill="url(#acLs)"/><circle cx="13" cy="35.5" r="1.5" fill="#9C7A3E"/></svg><span data-i18n="revLabel">05 — Bewertungen</span></div><h2 class="h2"><span data-i18n="revH2a">Das sagen</span><br><em data-i18n="revH2b">unsere Gäste.</em></h2></div>
-<div class="score"><span class="num" data-i18n="revScore">[X,X]</span><span class="sc"><span class="stars" aria-hidden="true" data-stars="20"></span><span class="cnt" data-i18n="revCount">[Anzahl] Bewertungen auf Google</span></span></div>
+<div class="score"><span class="num" data-i18n="revScore">4,5</span><span class="sc"><span class="stars" aria-hidden="true" data-stars="20" data-rating="4.5"></span><span class="cnt" data-i18n="revCount">90 Bewertungen auf Google</span></span></div>
 </div>
 <div class="revs rvk">
 <figure class="rev"><span class="stars" aria-hidden="true" data-stars="16"></span><blockquote>«Eine Wohltat für Kopf, Haare und Augenbrauen. Ein Kurzurlaub, der schön macht. Bis demnächst.»</blockquote><figcaption data-i18n="revName">Bewertung auf Google</figcaption></figure>
@@ -492,7 +492,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 <footer class="wrap">
 <div class="foot-top rv"><img src="img/logo.png" alt="Adam Coiffeur – Hair Styling" width="253" height="60"><a href="#buchen" class="btn btn-gold" data-i18n="bookNow">Termin buchen</a></div>
-<div class="foot"><span>© 2026 Adam Coiffeur · Marktgasse 7 · 6340 Baar</span><span><a href="https://www.instagram.com/adamcoiffure/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100063669543704" target="_blank" rel="noopener">Facebook</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener">Google</a><a href="#top" data-i18n="legal">Impressum</a><a href="#top" data-i18n="privacy">Datenschutz</a></span></div>
+<div class="foot"><span>© 2026 Adam Coiffeur · Marktgasse 7 · 6340 Baar</span><span><a href="https://www.instagram.com/adamcoiffure/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100063669543704" target="_blank" rel="noopener">Facebook</a><a href="https://maps.app.goo.gl/ME2XdzrZTvQn25Fm6" target="_blank" rel="noopener">Google</a><a href="impressum.html" data-i18n="legal">Impressum</a><a href="datenschutz.html" data-i18n="privacy">Datenschutz</a></span></div>
 </footer>
 
 <div class="dock off" id="dock" role="region" aria-label="Schnellzugriff" data-i18n-aria="dockLabel">
@@ -527,7 +527,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       cap1: 'Hochsteckfrisur', cap2: 'Farbverlauf', cap3: 'Der Salon', cap4: 'Locken', cap5: 'Bei der Arbeit', cap6: 'Strähnen',
       alt1: 'Adam vor dem Salon mit einer Kundin mit Hochsteckfrisur', alt2: 'Lange Haare mit Farbverlauf und Locken', alt3: 'Blick in den Salon mit den Messinglampen',
       alt4: 'Brünette Locken mit hellen Strähnen', alt5: 'Adam schneidet bei einer Hochsteckfrisur nach', alt6: 'Strähnen werden durchgekämmt',
-      revLabel: '05 — Bewertungen', revH2a: 'Das sagen', revH2b: 'unsere Gäste.', revScore: '[X,X]', revCount: '[Anzahl] Bewertungen auf Google',
+      revLabel: '05 — Bewertungen', revH2a: 'Das sagen', revH2b: 'unsere Gäste.', revScore: '4,5', revCount: '90 Bewertungen auf Google',
       revAll: 'Alle Bewertungen auf Google', revWrite: 'Bewertung schreiben', revName: 'Bewertung auf Google',
       giftLabel: '06 — Gutscheine', giftH2a: 'Schenken Sie', giftH2b: 'einen neuen Look.', giftCard: 'GUTSCHEIN', valid6: '6 Monate gültig', valid12: '12 Monate gültig',
       visitLabel: '07 — Besuch', route: 'Route planen', hours: 'Öffnungszeiten', legal: 'Impressum', privacy: 'Datenschutz',
@@ -554,7 +554,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       cap1: 'Updo', cap2: 'Ombré', cap3: 'The salon', cap4: 'Curls', cap5: 'At work', cap6: 'Highlights',
       alt1: 'Adam outside the salon with a client wearing an updo', alt2: 'Long ombré hair with curls', alt3: 'View into the salon with the brass lamps',
       alt4: 'Brunette curls with light highlights', alt5: 'Adam trimming around an updo', alt6: 'Highlights being combed through',
-      revLabel: '05 — Reviews', revH2a: 'What our', revH2b: 'guests say.', revScore: '[X.X]', revCount: '[number] reviews on Google',
+      revLabel: '05 — Reviews', revH2a: 'What our', revH2b: 'guests say.', revScore: '4.5', revCount: '90 reviews on Google',
       revAll: 'All reviews on Google', revWrite: 'Write a review', revName: 'Review on Google',
       giftLabel: '06 — Gift cards', giftH2a: 'Give someone', giftH2b: 'a new look.', giftCard: 'GIFT CARD', valid6: 'Valid for 6 months', valid12: 'Valid for 12 months',
       visitLabel: '07 — Visit us', route: 'Directions', hours: 'Opening hours', legal: 'Legal notice', privacy: 'Privacy',
@@ -581,7 +581,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       cap1: 'Chignon', cap2: 'Ombré', cap3: 'Le salon', cap4: 'Boucles', cap5: 'Au travail', cap6: 'Mèches',
       alt1: 'Adam devant le salon avec une cliente coiffée d’un chignon', alt2: 'Cheveux longs ombrés et bouclés', alt3: 'Vue du salon et de ses lampes en laiton',
       alt4: 'Boucles brunes avec des mèches claires', alt5: 'Adam fait les finitions d’un chignon', alt6: 'Des mèches sont peignées',
-      revLabel: '05 — Avis', revH2a: 'Ce que disent', revH2b: 'nos clients.', revScore: '[X,X]', revCount: '[nombre] avis sur Google',
+      revLabel: '05 — Avis', revH2a: 'Ce que disent', revH2b: 'nos clients.', revScore: '4,5', revCount: '90 avis sur Google',
       revAll: 'Tous les avis sur Google', revWrite: 'Laisser un avis', revName: 'Avis Google',
       giftLabel: '06 — Bons cadeaux', giftH2a: 'Offrez', giftH2b: 'un nouveau look.', giftCard: 'BON CADEAU', valid6: 'Valable 6 mois', valid12: 'Valable 12 mois',
       visitLabel: '07 — Visite', route: 'Itinéraire', hours: 'Horaires', legal: 'Mentions légales', privacy: 'Confidentialité',
@@ -662,6 +662,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     'Lang': 'Long', 'Min.': 'min', 'Preis nach Haarlänge': 'Prix selon la longueur',
     'Schritt 1 von 2': 'Étape 1 sur 2', 'Was darf es sein?': 'Que désirez-vous ?', 'Leistungen': 'Prestations',
     'Zurück': 'Retour', 'Leistung ändern': 'Changer de prestation', 'Schritt 2 von 2: Datum & Zeit': 'Étape 2 sur 2 : date & heure',
+    'Kinder, Teens & Senioren': 'Enfants, ados & seniors', 'Senioren, Damen & Herren': 'Seniors, femmes & hommes', 'Behandlungen & Pflege': 'Soins & traitements', 'Steampod inkl. Pflegeprodukte': 'Steampod avec produits de soin', 'Haarmaske mit Kopfmassage': 'Masque capillaire avec massage crânien', 'Pflegebalsam': 'Baume de soin'
   };
 
   var lang = 'de';
@@ -765,9 +766,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
     function row(d, e, price, sd, se) { return [p(d, e), price, sd ? p(sd, se) : '']; }
     var cats = [
-      [IC.man, p('Herren & Bart', 'Men & beard'), from('CHF 25'), [row('Herrenhaarschnitt', 'Men’s haircut', from('40')), row('Bart rasieren', 'Beard shave', '25'), row('Bart färben', 'Beard colour', '25')]],
-      [IC.kid, p('Kinder & Teens', 'Kids & teens'), from('CHF 30'), [row('Kinderhaarschnitt', 'Kids’ haircut', '30', 'bis 12 Jahre', 'up to 12 years'), row('Waschen, Schneiden, Styling', 'Wash, cut & style', '35', '12 bis 18 Jahre', '12 to 18 years')]],
-      [IC.care, p('Behandlungen', 'Treatments'), from('CHF 10'), [row('Keratin-Glättung', 'Keratin smoothing', from('200'), 'kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400'), row('Hair Botox', 'Hair Botox', '200'), row('Gesichtsreinigung', 'Facial cleansing', '80'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Olaplex', 'Olaplex', '25'), row('Haarmaske', 'Hair mask', '10')]],
+      [IC.man, p('Herren & Bart', 'Men & beard'), from('CHF 25'), [row('Cut & Go', 'Cut & Go', '40'), row('Waschen & Schneiden', 'Wash & cut', '50'), row('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage', '60'), row('Haare färben', 'Hair colour', '65'), row('Bart rasieren', 'Beard shave', '25'), row('Bart färben', 'Beard colour', '25')]],
+      [IC.kid, p('Kinder, Teens & Senioren', 'Kids, teens & seniors'), from('CHF 30'), [row('Kinderhaarschnitt', 'Kids’ haircut', '30', 'bis 12 Jahre', 'up to 12 years'), row('Waschen, Schneiden, Styling', 'Wash, cut & style', '35', '12 bis 18 Jahre', '12 to 18 years'), row('Senioren, Damen & Herren', 'Seniors, women & men', '35')]],
+      [IC.care, p('Behandlungen & Pflege', 'Treatments & care'), from('CHF 10'), [row('Keratin-Glättung', 'Keratin smoothing', from('200'), 'kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400'), row('Hair Botox', 'Hair Botox', '200'), row('Olaplex mit Kopfmassage', 'Olaplex with head massage', '25'), row('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products', '25'), row('Haarmaske mit Kopfmassage', 'Hair mask with head massage', '10'), row('Pflegebalsam', 'Care balm', '15'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Gesichtsreinigung', 'Facial cleansing', '80')]],
       [IC.eye, p('Brauen & Wimpern', 'Brows & lashes'), from('CHF 18'), [row('Brauen zupfen oder färben', 'Brow shaping or tint', '18'), row('Brauen zupfen und färben', 'Brow shaping and tint', '32'), row('Brauen-Threading', 'Brow threading', '20'), row('Wimpern färben', 'Lash tint', '25')]]
     ];
     document.getElementById('cats').innerHTML = cats.map(function (c) {
@@ -814,7 +815,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   document.querySelectorAll('[data-stars]').forEach(function (el) {
     var s = el.getAttribute('data-stars');
     var one = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24"><path d="' + STAR + '" fill="#A87B2D"/></svg>';
-    el.innerHTML = one + one + one + one + one;
+    var half = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24"><defs><clipPath id="halfstar"><rect width="12" height="24"/></clipPath></defs>' +
+      '<path d="' + STAR + '" fill="#A87B2D" fill-opacity=".25"/><path d="' + STAR + '" fill="#A87B2D" clip-path="url(#halfstar)"/></svg>';
+    var r = parseFloat(el.getAttribute('data-rating') || '5'), out = '';
+    for (var i = 1; i <= 5; i++) out += i <= r ? one : (i - r < 1 ? half : one.replace('fill="#A87B2D"', 'fill="#A87B2D" fill-opacity=".25"'));
+    el.innerHTML = out;
   });
 
   /* Buchungs-Demo */
@@ -822,7 +827,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   function resetBooking() { B.step = 1; B.mode = 'new'; B.moved = false; B.booked = null; B.time = ''; B.missing = false; }
   function services() {
     return [
-      [p('Adams Ritual', 'Adam’s Ritual'), p('Pflege, heisses Tuch, Kaffee', 'Care, hot towel, coffee'), p('ab CHF ', 'from CHF ') + '65'],
       [p('Herrenhaarschnitt', 'Men’s haircut'), p('Wash & Cut', 'Wash & Cut'), p('ab CHF ', 'from CHF ') + '40'],
       [p('Damen Schnitt & Styling', 'Women’s cut & style'), p('Waschen, Schneiden, Föhnen', 'Wash, cut, blow-dry'), p('ab CHF ', 'from CHF ') + '75'],
       [p('Färben', 'Colour'), p('Coloration', 'Full colour'), p('ab CHF ', 'from CHF ') + '80'],
