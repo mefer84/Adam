@@ -205,7 +205,7 @@ button.lv-row{cursor:pointer}button.lv-row:hover{background:#30261A}
 .lv-tab:focus-visible,.lv-row:focus-visible,.lv-len:focus-visible,.lv-back:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .live-bot{flex:none;height:26px;display:flex;align-items:center;justify-content:center;background:var(--ink)}
 .live-bot i{width:120px;height:5px;border-radius:3px;background:#3A342C}
-@media (max-width:520px){.phone.live-ph{transform:none;margin:0;width:100%;padding:8px;border-radius:38px}.live-ph .screen{width:100%;height:680px;height:min(760px,calc(100svh - 110px));border-radius:30px}.lv-head{padding-top:26px}.lv-bar{padding-top:22px}.lv-tab{font-size:13px;padding:8px 10px}}
+@media (max-width:520px){.phone.live-ph{transform:none;margin:0;width:100%;padding:8px;border-radius:38px}.live-ph .screen{width:100%;height:680px;height:min(760px,calc(100svh - 110px));border-radius:30px}.lv-head{padding-top:24px;padding-bottom:6px}.lv-bar{padding-top:22px}.lv-tab{font-size:13px;padding:8px 10px}.lv-row{padding:11px 16px}.lv-multi{padding:10px 16px}.lv-lens{margin-top:6px}.lv-len{min-height:40px}}
 .bk-top{padding:48px 22px 18px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
 .bk-brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .bk-brand img{display:block;height:36px;width:auto}
@@ -858,14 +858,16 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       { n: L('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage'), o: [[45, 60, '73480220-4e88-4242-b6d4-2a65993b4451']] },
       { n: L('Haare färben', 'Hair colour'), o: [[45, 65, 'c50821fd-3870-4a8a-9d39-71fc609c9feb']] },
       { n: L('Bart rasieren', 'Beard shave'), o: [[20, 25, 'b1fabca0-15f4-4d90-81d1-2ad51890eca6']] },
-      { n: L('Bart färben', 'Beard colour'), o: [[20, 25, 'ee94c1cc-27bd-4853-98c5-f999771164c5']] }
+      { n: L('Bart färben', 'Beard colour'), o: [[20, 25, 'ee94c1cc-27bd-4853-98c5-f999771164c5']] },
+      { n: L('Haarmaske mit Kopfmassage', 'Hair mask with head massage'), o: [[15, 10, '56d6bb0f-c030-46c9-b176-32d286a06e9c']] }
     ] },
     { t: L('Damen', 'Women'), rows: [
       { n: L('Waschen, Schneiden & Styling', 'Wash, cut & style'), o: [[45, 75, '66ed1363-dc36-4fd2-9fb6-d42cf130e552'], [60, 80, 'f17826cb-e1a6-4b4b-9ee2-5f47d27dc5df'], [75, 90, '3f3d2cf6-613c-49bd-9fad-3bd3c9e68433']] },
       { n: L('Waschen & Föhnen', 'Wash & blow-dry'), o: [[30, 55, 'a7778318-fc23-4be9-977a-1bc4e94fd1ac'], [45, 65, '2305ba7a-38e5-4b86-ade3-cb1d6e2ac075'], [60, 75, '7f9fa349-e51d-47a1-bb84-288af63fe549']] },
       { n: L('Färben', 'Colour'), o: [[60, 80, '6bf94fc7-178a-4cd2-8872-aaa0dd35bb77'], [75, 90, 'a1543692-d6c5-4d2c-8c62-72f690b1dcfc'], [90, 100, '64a3de6d-0c42-490d-abae-8ec2e1684007']] },
       { n: L('Strähnen (Folien)', 'Highlights (foils)'), o: [[90, 120, '889640cb-9046-4cb6-9044-a456b031a94c'], [120, 155, '1ef96ac9-d423-4e81-a96a-d9ab4996a384'], [150, 195, '1480ff57-cc1b-4f47-b8a2-f7416f493261']] },
-      { n: L('Dauerwelle', 'Perm'), o: [[90, 100, '50d38217-5e88-412c-adc1-ab553d09c0fc'], [105, 130, '6f1dd960-1151-405d-a473-c9ec8485d16d'], [120, 150, '0ded89cd-deab-4809-b2fd-a1cf53ec2019']] }
+      { n: L('Dauerwelle', 'Perm'), o: [[90, 100, '50d38217-5e88-412c-adc1-ab553d09c0fc'], [105, 130, '6f1dd960-1151-405d-a473-c9ec8485d16d'], [120, 150, '0ded89cd-deab-4809-b2fd-a1cf53ec2019']] },
+      { n: L('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products'), o: [[30, 25, 'ec732502-83df-4eaa-a0e7-65237176ad5a']] }
     ] },
     { t: L('Kinder & Senioren', 'Kids & seniors'), rows: [
       { n: L('Kinderhaarschnitt bis 12 Jahre', 'Kids\u2019 cut up to 12'), o: [[30, 30, '18e9d014-6858-4288-8b33-d96f4b552dc4']] },
@@ -876,7 +878,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       { n: L('Keratin', 'Keratin'), o: [[120, 200, '08210b2d-3f0f-451c-9461-f4bd2ac8e988'], [150, 300, '0cfd66b0-2438-40ba-a270-735e8d4a7725'], [180, 400, '21c53827-559f-4cc0-8a82-6c64062e888c']] },
       { n: L('Hair Botox', 'Hair Botox'), o: [[120, 200, '67f17e8a-3337-44b0-a20b-1bf95bcadc25']] },
       { n: L('Olaplex mit Kopfmassage', 'Olaplex with head massage'), o: [[30, 25, '6e572366-098e-4425-a5fa-2d0b02129284']] },
-      { n: L('Gesichtsreinigung', 'Facial cleansing'), o: [[45, 80, '524d29d3-c29d-47db-a083-7d75678f2aa6']] }
+      { n: L('Gesichtsreinigung', 'Facial cleansing'), o: [[45, 80, '524d29d3-c29d-47db-a083-7d75678f2aa6']] },
+      { n: L('Pflegebalsam', 'Care balm'), o: [[10, 15, '09fa6fbf-9be5-4017-b04e-2d933d348675']] },
+      { n: L('Heisse Handtuchmassage', 'Hot towel massage'), o: [[15, 25, '6374bf29-fcb8-4c34-b724-19506ec8dac4']] }
     ] },
     { t: L('Brauen & Wimpern', 'Brows & lashes'), rows: [
       { n: L('Augenbrauen zupfen oder färben', 'Brows: pluck or tint'), o: [[15, 18, 'b7192332-dd89-4698-aa00-0f2c9d3925b0']] },
