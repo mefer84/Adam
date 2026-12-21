@@ -608,7 +608,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
   /* Französisch für die Texte, die direkt im Code stehen (nach dem deutschen Text) */
   var FR = {
-    'Heute noch frei': 'Encore libre aujourd’hui', 'Morgen frei': 'Libre demain', 'ab ': 'dès ', 'ab CHF ': 'dès CHF ',
+    'für 30 Min.': 'pour 30 min', 'Heute noch frei': 'Encore libre aujourd’hui', 'Morgen frei': 'Libre demain', 'ab ': 'dès ', 'ab CHF ': 'dès CHF ',
     'Öffnungszeiten': 'Horaires', 'Mo–Fr ab 9 Uhr': 'Lu–ve dès 9 h', 'Sa 8.30–17 · So geschlossen': 'Sa 8 h 30–17 h · di fermé',
     'Adresse': 'Adresse', 'Route planen': 'Itinéraire', 'Telefon': 'Téléphone', 'Online buchen': 'Réserver en ligne',
     'Rund um die Uhr': '24 h sur 24', 'In drei Schritten, ohne Anruf': 'En trois étapes, sans appeler',
@@ -698,10 +698,35 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   }
 
+  var LIVEFREE = null, LIVEFREE_ASKED = false;
+  function ymd(str) { var a = str.split('-'); return [+a[0], +a[1] - 1, +a[2]]; }
+  function zurichDay() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  }
+  function loadFree() {
+    LIVEFREE_ASKED = true;
+    if (!window.fetch || location.protocol === 'file:') return;
+    fetch('/api/free', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.ok) { LIVEFREE = j; renderFree(); }
+    }).catch(function () {});
+  }
+
   function renderFree() {
     if (SETMORE) {
-      document.getElementById('free').innerHTML = '<span class="lbl"><span class="dot" aria-hidden="true"></span>' + esc(p('Rund um die Uhr buchbar', 'Bookable around the clock')) + '</span>' +
-        '<a href="#buchen">' + esc(p('Freie Zeiten ansehen', 'See free times')) + '</a>';
+      var fe = document.getElementById('free'), L = LIVEFREE;
+      if (L && L.day && L.times && L.times.length) {
+        var k = Math.round((Date.UTC.apply(null, ymd(L.day)) - Date.UTC.apply(null, ymd(zurichDay()))) / 86400000);
+        var dd = new Date(Date.UTC.apply(null, ymd(L.day))), wd = WD()[dd.getUTCDay()];
+        var lbl = k <= 0 ? p('Heute noch frei', 'Still free today') : k === 1 ? p('Morgen frei', 'Free tomorrow') : (lang === 'fr' ? 'Libre ' + wd : p('Am ' + wd + ' frei', 'Free on ' + wd));
+        fe.innerHTML = '<span class="lbl"><span class="dot" aria-hidden="true"></span>' + esc(lbl) + '</span>' +
+          L.times.map(function (t) { return '<a href="#buchen">' + esc(t) + '</a>'; }).join('') +
+          '<small>' + esc(p('für 30 Min.', 'for 30 min')) + '</small>';
+      } else {
+        fe.innerHTML = '<span class="lbl"><span class="dot" aria-hidden="true"></span>' + esc(p('Rund um die Uhr buchbar', 'Bookable around the clock')) + '</span>' +
+          '<a href="#buchen">' + esc(p('Freie Zeiten ansehen', 'See free times')) + '</a>';
+      }
+      if (!LIVEFREE_ASKED) loadFree();
       return;
     }
     var now = new Date(), found = null;

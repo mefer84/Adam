@@ -13,3 +13,6 @@ Statische Website (eine `index.html` und der Ordner `img/`), Deutsch, Französis
 - Impressum und Datenschutz sind eigene Seiten (`impressum.html`, `datenschutz.html`).
 - Die Schriften liegen im Ordner `fonts` (SIL Open Font License), es gibt keine Anfragen an Google Fonts.
 - Der Block «Adams Ritual» ist ausgeblendet (`hidden`), bis Angebot und Preise mit Adam geklärt sind.
+
+## Freie Zeiten auf der Startseite
+`api/free.js` ist eine Vercel-Funktion (`/api/free`). Sie fragt bei Setmore die nächsten freien Zeiten für einen 30-Minuten-Termin (Cut & Go) ab und gibt bis zu drei Zeiten des nächsten Tages mit freien Terminen zurück, jeweils mindestens eine Stunde auseinander. Die Startseite zeigt sie als «Heute noch frei», «Morgen frei» oder «Am … frei». Die Antwort wird 60 Sekunden zwischengespeichert. Die Funktion nutzt dieselbe Schnittstelle wie Setmores eigene Buchungsseite. Ändert Setmore sie, erscheint automatisch wieder «Rund um die Uhr buchbar».
