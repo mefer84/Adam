@@ -140,17 +140,18 @@ h1 em{color:var(--brass)}
 .prices{display:flex;flex-direction:column;gap:40px}
 .prices .head-row p{margin:0;max-width:360px;color:var(--muted)}
 .icon-badge{position:absolute;border-radius:50%;background:var(--ink);border:1px solid var(--brass);display:flex;align-items:center;justify-content:center}
-.ladies{position:relative;margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:64px clamp(22px,4vw,48px) 28px}
-.ladies .icon-badge{top:-38px;left:clamp(22px,4vw,48px);width:76px;height:76px}
+.ladies{position:relative;margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:72px clamp(22px,4vw,48px) 28px}
+.ladies .icon-badge{top:-50px;left:clamp(22px,4vw,48px);width:100px;height:100px}
+.icon-badge img{display:block;width:84%;height:84%}
 .ladies-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .ladies-top h3,.cat h3{margin:0;font-family:var(--serif);font-weight:400;line-height:1.1}
 .ladies-top h3{font-size:40px}.ladies-top span{font-size:14px;color:var(--muted)}
 .lg{display:grid;grid-template-columns:minmax(0,2.6fr) repeat(3,minmax(0,1fr));gap:8px;padding:15px 0;border-bottom:1px solid var(--line)}
 .lg span+span{text-align:right;font-weight:700}
 .lg.th{padding:0 0 10px;border-bottom:1px solid var(--brass);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px 20px;padding-top:36px}
-.cat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:54px 30px 22px;display:flex;flex-direction:column;gap:2px}
-.cat .icon-badge{top:-34px;left:30px;width:68px;height:68px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:68px 20px;padding-top:48px}
+.cat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:64px 30px 22px;display:flex;flex-direction:column;gap:2px}
+.cat .icon-badge{top:-46px;left:30px;width:92px;height:92px}
 .cat-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .cat h3{font-size:32px}
 .pill{flex:none;border:1px solid #5A4A30;color:#E2C48E;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
@@ -414,7 +415,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <p data-i18n="priceNote">Alle Preise in CHF. Bei den Damen richtet sich der Preis nach der Haarlänge.</p>
 </div>
 <div class="ladies rv">
-<span class="icon-badge"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#C9A36A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 28c2.5-3 3.5-7.5 3.5-12.5c0-6.5 3.5-10.5 7.5-10.5s7.5 4 7.5 10.5c0 5 1 9.5 3.5 12.5M14.5 16a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M12 35c1.2-4.5 4.2-7 8-7s6.8 2.5 8 7"/></svg></span>
+<span class="icon-badge"><img src="img/icons/damen.png" alt="" width="200" height="200" loading="lazy"></span>
 <div class="ladies-top"><h3 data-i18n="ladies">Damen</h3><span data-i18n="ladiesNote">Preis nach Haarlänge</span></div>
 <div class="lg th"><span></span><span data-i18n="short">Kurz</span><span data-i18n="mid">Mittel</span><span data-i18n="long">Lang</span></div>
 <div id="ladies"></div>
@@ -805,13 +806,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
     function row(d, e, price, sd, se) { return [p(d, e), price, sd ? p(sd, se) : '']; }
     var cats = [
-      [IC.man, p('Herren & Bart', 'Men & beard'), from('CHF 25'), [row('Cut & Go', 'Cut & Go', '40'), row('Waschen & Schneiden', 'Wash & cut', '50'), row('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage', '60'), row('Haare färben', 'Hair colour', '65'), row('Bart rasieren', 'Beard shave', '25'), row('Bart färben', 'Beard colour', '25')]],
-      [IC.kid, p('Kinder, Teens & Senioren', 'Kids, teens & seniors'), from('CHF 30'), [row('Kinderhaarschnitt', 'Kids’ haircut', '30', 'bis 12 Jahre', 'up to 12 years'), row('Waschen, Schneiden, Styling', 'Wash, cut & style', '35', '12 bis 18 Jahre', '12 to 18 years'), row('Senioren, Damen & Herren', 'Seniors, women & men', '35')]],
-      [IC.care, p('Behandlungen & Pflege', 'Treatments & care'), from('CHF 10'), [row('Keratin-Glättung', 'Keratin smoothing', from('200'), 'kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400'), row('Hair Botox', 'Hair Botox', '200'), row('Olaplex mit Kopfmassage', 'Olaplex with head massage', '25'), row('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products', '25'), row('Haarmaske mit Kopfmassage', 'Hair mask with head massage', '10'), row('Pflegebalsam', 'Care balm', '15'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Gesichtsreinigung', 'Facial cleansing', '80')]],
-      [IC.eye, p('Brauen & Wimpern', 'Brows & lashes'), from('CHF 18'), [row('Brauen zupfen oder färben', 'Brow shaping or tint', '18'), row('Brauen zupfen und färben', 'Brow shaping and tint', '32'), row('Brauen-Threading', 'Brow threading', '20'), row('Wimpern färben', 'Lash tint', '25')]]
+      ['herren', p('Herren & Bart', 'Men & beard'), from('CHF 25'), [row('Cut & Go', 'Cut & Go', '40'), row('Waschen & Schneiden', 'Wash & cut', '50'), row('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage', '60'), row('Haare färben', 'Hair colour', '65'), row('Bart rasieren', 'Beard shave', '25'), row('Bart färben', 'Beard colour', '25')]],
+      ['familie', p('Kinder, Teens & Senioren', 'Kids, teens & seniors'), from('CHF 30'), [row('Kinderhaarschnitt', 'Kids’ haircut', '30', 'bis 12 Jahre', 'up to 12 years'), row('Waschen, Schneiden, Styling', 'Wash, cut & style', '35', '12 bis 18 Jahre', '12 to 18 years'), row('Senioren, Damen & Herren', 'Seniors, women & men', '35')]],
+      ['pflege', p('Behandlungen & Pflege', 'Treatments & care'), from('CHF 10'), [row('Keratin-Glättung', 'Keratin smoothing', from('200'), 'kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400'), row('Hair Botox', 'Hair Botox', '200'), row('Olaplex mit Kopfmassage', 'Olaplex with head massage', '25'), row('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products', '25'), row('Haarmaske mit Kopfmassage', 'Hair mask with head massage', '10'), row('Pflegebalsam', 'Care balm', '15'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Gesichtsreinigung', 'Facial cleansing', '80')]],
+      ['brauen', p('Brauen & Wimpern', 'Brows & lashes'), from('CHF 18'), [row('Brauen zupfen oder färben', 'Brow shaping or tint', '18'), row('Brauen zupfen und färben', 'Brow shaping and tint', '32'), row('Brauen-Threading', 'Brow threading', '20'), row('Wimpern färben', 'Lash tint', '25')]]
     ];
     document.getElementById('cats').innerHTML = cats.map(function (c) {
-      return '<div class="cat"><span class="icon-badge">' + icon(c[0], 38, '#C9A36A', 1.7) + '</span><div class="cat-top"><h3>' + esc(c[1]) + '</h3><span class="pill">' + esc(c[2]) + '</span></div>' +
+      return '<div class="cat"><span class="icon-badge"><img src="img/icons/' + c[0] + '.png" alt="" width="200" height="200" loading="lazy"></span><div class="cat-top"><h3>' + esc(c[1]) + '</h3><span class="pill">' + esc(c[2]) + '</span></div>' +
         c[3].map(function (r) {
           return '<div class="item"><div class="ir"><span>' + esc(r[0]) + '</span><i aria-hidden="true"></i><b>' + esc(r[1]) + '</b></div>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>';
         }).join('') + '</div>';
