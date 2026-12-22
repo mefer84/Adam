@@ -44,9 +44,19 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-size:15px;f
 nav>a:not(.btn){color:var(--sand);text-decoration:none;padding:10px 0}
 nav>a:not(.btn):hover{color:var(--brass)}
 nav .btn{padding:12px 24px}
-.lang{display:flex;border:1px solid #3A332A;border-radius:999px;padding:3px}
-.lang button{min-height:38px;min-width:44px;padding:0 12px;border:0;border-radius:999px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.06em;cursor:pointer;background:transparent;color:var(--soft)}
-.lang button[aria-pressed="true"]{background:var(--sand);color:var(--ink)}
+.lang{position:relative}
+.lang-cur{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 11px;border:1px solid #3A332A;border-radius:999px;background:transparent;color:var(--sand);font:700 13px/1 Manrope,sans-serif;letter-spacing:.06em;cursor:pointer}
+.lang-cur:hover,.lang-cur[aria-expanded="true"]{border-color:var(--brass)}
+.lang .flag{display:block;line-height:0}
+.lang .flag svg{display:block;width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.lang-cur .chev{color:var(--soft);transition:transform .2s}
+.lang-cur[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:184px;padding:6px;background:#1C1814;border:1px solid #3A332A;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.lang-menu button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--sand);font:600 15px/1 Manrope,sans-serif;text-align:left;cursor:pointer}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:#2A2319;outline:none}
+.lang-menu button .ok{margin-left:auto;color:var(--brass);visibility:hidden}
+.lang-menu button[aria-checked="true"]{color:var(--brass)}
+.lang-menu button[aria-checked="true"] .ok{visibility:visible}
 
 /* Einstieg mit Lampen */
 .hero{position:relative;overflow:hidden}
@@ -340,7 +350,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <a href="#preise" data-i18n="navPrices">Preise</a>
 <a href="#einblicke" data-i18n="navGallery">Einblicke</a>
 <a href="#kontakt" data-i18n="navContact">Kontakt</a>
-<div class="lang" role="group" aria-label="Sprache / Langue / Language"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<div class="lang" id="lang"><button type="button" class="lang-cur" id="lang-cur" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Sprache wählen: Deutsch"><span class="flag" id="lang-flag"><svg viewBox="0 0 20 15" aria-hidden="true"><rect width="20" height="15" fill="#D52B1E"/><rect x="8.4" y="3.2" width="3.2" height="8.6" fill="#fff"/><rect x="5.7" y="5.9" width="8.6" height="3.2" fill="#fff"/></svg></span><span id="lang-code">DE</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lang-menu" id="lang-menu" role="menu" aria-label="Sprache / Langue / Language" hidden><button type="button" role="menuitemradio" data-lang="de" lang="de" aria-checked="true"><span class="flag"><svg viewBox="0 0 20 15" aria-hidden="true"><rect width="20" height="15" fill="#D52B1E"/><rect x="8.4" y="3.2" width="3.2" height="8.6" fill="#fff"/><rect x="5.7" y="5.9" width="8.6" height="3.2" fill="#fff"/></svg></span>Deutsch<svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="menuitemradio" data-lang="fr" lang="fr" aria-checked="false"><span class="flag"><svg viewBox="0 0 20 15" aria-hidden="true"><rect width="20" height="15" fill="#EF4135"/><rect width="13.34" height="15" fill="#fff"/><rect width="6.67" height="15" fill="#0055A4"/></svg></span>Français<svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="false"><span class="flag"><svg viewBox="0 0 20 15" aria-hidden="true"><rect width="20" height="15" fill="#fff"/><rect y="0.000" width="20" height="1.154" fill="#B22234"/><rect y="2.308" width="20" height="1.154" fill="#B22234"/><rect y="4.615" width="20" height="1.154" fill="#B22234"/><rect y="6.923" width="20" height="1.154" fill="#B22234"/><rect y="9.231" width="20" height="1.154" fill="#B22234"/><rect y="11.538" width="20" height="1.154" fill="#B22234"/><rect y="13.846" width="20" height="1.154" fill="#B22234"/><rect width="8.6" height="8.08" fill="#3C3B6E"/><circle cx="1.10" cy="1.00" r=".38" fill="#fff"/><circle cx="2.60" cy="1.00" r=".38" fill="#fff"/><circle cx="4.10" cy="1.00" r=".38" fill="#fff"/><circle cx="5.60" cy="1.00" r=".38" fill="#fff"/><circle cx="7.10" cy="1.00" r=".38" fill="#fff"/><circle cx="1.85" cy="2.45" r=".38" fill="#fff"/><circle cx="3.35" cy="2.45" r=".38" fill="#fff"/><circle cx="4.85" cy="2.45" r=".38" fill="#fff"/><circle cx="6.35" cy="2.45" r=".38" fill="#fff"/><circle cx="1.10" cy="3.90" r=".38" fill="#fff"/><circle cx="2.60" cy="3.90" r=".38" fill="#fff"/><circle cx="4.10" cy="3.90" r=".38" fill="#fff"/><circle cx="5.60" cy="3.90" r=".38" fill="#fff"/><circle cx="7.10" cy="3.90" r=".38" fill="#fff"/><circle cx="1.85" cy="5.35" r=".38" fill="#fff"/><circle cx="3.35" cy="5.35" r=".38" fill="#fff"/><circle cx="4.85" cy="5.35" r=".38" fill="#fff"/><circle cx="6.35" cy="5.35" r=".38" fill="#fff"/><circle cx="1.10" cy="6.80" r=".38" fill="#fff"/><circle cx="2.60" cy="6.80" r=".38" fill="#fff"/><circle cx="4.10" cy="6.80" r=".38" fill="#fff"/><circle cx="5.60" cy="6.80" r=".38" fill="#fff"/><circle cx="7.10" cy="6.80" r=".38" fill="#fff"/></svg></span>English<svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
 <a href="#buchen" class="btn btn-gold" data-i18n="bookNow">Termin buchen</a>
 </nav>
 </header>
@@ -608,7 +618,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
   /* Französisch für die Texte, die direkt im Code stehen (nach dem deutschen Text) */
   var FR = {
-    'für 30 Min.': 'pour 30 min', 'Heute noch frei': 'Encore libre aujourd’hui', 'Morgen frei': 'Libre demain', 'ab ': 'dès ', 'ab CHF ': 'dès CHF ',
+    'für 30 Min.': 'pour 30 min', 'Sprache wählen': 'Choisir la langue', 'Heute noch frei': 'Encore libre aujourd’hui', 'Morgen frei': 'Libre demain', 'ab ': 'dès ', 'ab CHF ': 'dès CHF ',
     'Öffnungszeiten': 'Horaires', 'Mo–Fr ab 9 Uhr': 'Lu–ve dès 9 h', 'Sa 8.30–17 · So geschlossen': 'Sa 8 h 30–17 h · di fermé',
     'Adresse': 'Adresse', 'Route planen': 'Itinéraire', 'Telefon': 'Téléphone', 'Online buchen': 'Réserver en ligne',
     'Rund um die Uhr': '24 h sur 24', 'In drei Schritten, ohne Anruf': 'En trois étapes, sans appeler',
@@ -750,7 +760,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t[el.getAttribute('data-i18n')]; });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = t[el.getAttribute('data-i18n-alt')]; });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t[el.getAttribute('data-i18n-aria')]); });
-    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.querySelectorAll('#lang-menu [data-lang]').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-lang') === lang)); });
+    var curItem = document.querySelector('#lang-menu [data-lang="' + lang + '"]');
+    document.getElementById('lang-flag').innerHTML = curItem.querySelector('.flag').innerHTML;
+    document.getElementById('lang-code').textContent = lang.toUpperCase();
+    document.getElementById('lang-cur').setAttribute('aria-label', p('Sprache wählen', 'Choose language') + ': ' + curItem.textContent);
     renderFree();
 
     var infos = [
@@ -1079,13 +1093,38 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     if (e.target.id === 'bk-phone') B.phone = e.target.value;
   });
 
-  document.querySelectorAll('.lang button').forEach(function (b) {
+  var langCur = document.getElementById('lang-cur'), langMenu = document.getElementById('lang-menu');
+  function langItems() { return [].slice.call(langMenu.querySelectorAll('[data-lang]')); }
+  function langOpen(focusSel) {
+    langMenu.hidden = false; langCur.setAttribute('aria-expanded', 'true');
+    if (focusSel) { var it = langMenu.querySelector('[aria-checked="true"]') || langItems()[0]; it.focus(); }
+  }
+  function langClose(back) {
+    if (langMenu.hidden) return;
+    langMenu.hidden = true; langCur.setAttribute('aria-expanded', 'false');
+    if (back) langCur.focus();
+  }
+  langCur.addEventListener('click', function () { if (langMenu.hidden) langOpen(false); else langClose(false); });
+  langCur.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); langOpen(true); }
+  });
+  langMenu.addEventListener('keydown', function (e) {
+    var items = langItems(), i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); langClose(true); }
+    else if (e.key === 'Tab') { langClose(false); }
+  });
+  langItems().forEach(function (b) {
     b.addEventListener('click', function () {
       lang = b.getAttribute('data-lang');
       try { localStorage.setItem('ac-lang', lang); } catch (e) {}
       renderPage();
+      langClose(true);
     });
   });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#lang')) langClose(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !langMenu.hidden) langClose(true); });
 
   /* Abschnitte gleiten beim Scrollen ein, die Lampen gehen dabei an */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
