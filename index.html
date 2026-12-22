@@ -116,6 +116,8 @@ h1 em{color:var(--brass)}
 /* Laufband */
 .marquee{border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden}
 .track{display:flex;width:max-content;animation:run 40s linear infinite}
+.track .mq{flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 1px rgba(201,163,106,.5)}
+.track .mq img{display:block;width:80%;height:80%}
 .track span{display:flex;align-items:center;gap:40px;padding-right:40px;font-family:var(--serif);font-style:italic;font-size:36px;color:#E9DFCF;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
 
@@ -631,7 +633,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     'Strähnen (Folien)': 'Mèches (papillotes)', 'Dauerwelle': 'Permanente',
     'Herren & Bart': 'Hommes & barbe', 'Herrenhaarschnitt': 'Coupe homme', 'Bart rasieren': 'Rasage de la barbe', 'Bart färben': 'Coloration de la barbe',
     'Kinder & Teens': 'Enfants & ados', 'Kinderhaarschnitt': 'Coupe enfant', 'bis 12 Jahre': 'jusqu’à 12 ans', '12 bis 18 Jahre': 'de 12 à 18 ans',
-    'Behandlungen': 'Soins', 'Keratin-Glättung': 'Lissage à la kératine', 'kurz 200 · mittel 300 · lang 400': 'courts 200 · mi-longs 300 · longs 400',
+    'Behandlungen': 'Soins', 'Keratin-Glättung': 'Lissage à la kératine', 'kurz 200 · mittel 300 · lang 400': 'courts 200 · mi-longs 300 · longs 400', 'Glättet und bändigt krauses Haar': 'Lisse et discipline les cheveux frisés', 'Intensivpflege für trockenes, strapaziertes Haar': 'Soin intensif pour cheveux secs et abîmés', 'Repariert die Haarstruktur, ideal nach dem Färben': 'Répare la structure du cheveu, idéal après une coloration', 'Schonendes Glätten mit Dampf': 'Lissage doux à la vapeur',
     'Hair Botox': 'Botox capillaire', 'Gesichtsreinigung': 'Nettoyage du visage', 'Heisse Handtuchmassage': 'Massage à la serviette chaude',
     'Haarmaske': 'Masque capillaire', 'Brauen & Wimpern': 'Sourcils & cils', 'Brauen zupfen oder färben': 'Épilation ou teinture des sourcils',
     'Brauen zupfen und färben': 'Épilation et teinture des sourcils', 'Brauen-Threading': 'Épilation au fil', 'Wimpern färben': 'Teinture des cils',
@@ -779,9 +781,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       return '<a class="info" href="' + i[4] + '"' + ext + '><span class="ring">' + icon(i[0], 28, '#C9A36A', 2) + '</span><span class="t"><span class="l">' + esc(i[1]) + '</span><span class="v">' + esc(i[2]) + '</span><span class="s">' + esc(i[3]) + '</span></span></a>';
     }).join('');
 
-    var w = lang === 'de' ? ['Schnitt', 'Farbe', 'Strähnen', 'Bart', 'Keratin', 'Olaplex', 'Brauen', 'Kinder'] : lang === 'fr' ? ['Coupe', 'Couleur', 'Mèches', 'Barbe', 'Kératine', 'Olaplex', 'Sourcils', 'Enfants'] : ['Cuts', 'Colour', 'Highlights', 'Beard', 'Keratin', 'Olaplex', 'Brows', 'Kids'];
-    var mark = '<svg width="18" height="18" viewBox="0 0 40 40" fill="none" stroke="#C9A36A" stroke-width="3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></svg>';
-    document.getElementById('marquee').innerHTML = w.concat(w).map(function (x) { return '<span>' + esc(x) + mark + '</span>'; }).join('');
+    var mqIcons = ['schnitt', 'farbe', 'straehnen', 'styling', 'bart', 'glaetten', 'olaplex', 'oel', 'brauen', 'kamm'];
+    var w = lang === 'de' ? ['Schnitt', 'Farbe', 'Strähnen', 'Styling', 'Bart', 'Keratin', 'Olaplex', 'Pflege', 'Brauen', 'Kinder'] : lang === 'fr' ? ['Coupe', 'Couleur', 'Mèches', 'Coiffage', 'Barbe', 'Kératine', 'Olaplex', 'Soins', 'Sourcils', 'Enfants'] : ['Cuts', 'Colour', 'Highlights', 'Styling', 'Beard', 'Keratin', 'Olaplex', 'Care', 'Brows', 'Kids'];
+    document.getElementById('marquee').innerHTML = w.concat(w).map(function (x, k) { return '<span>' + esc(x) + '<i class="mq"><img src="img/icons/s-' + mqIcons[k % mqIcons.length] + '.png" alt="" width="112" height="112"></i></span>'; }).join('');
 
     var facts = [
       [IC.coffee, p('Kaffee zur Begrüssung', 'Coffee on arrival'), p('Erst ankommen, dann geht es los.', 'Settle in first, then we begin.')],
@@ -808,13 +810,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     var cats = [
       ['herren', p('Herren & Bart', 'Men & beard'), from('CHF 25'), [row('Cut & Go', 'Cut & Go', '40'), row('Waschen & Schneiden', 'Wash & cut', '50'), row('Waschen, Schneiden & Föhnen mit Kopfmassage', 'Wash, cut & blow-dry with head massage', '60'), row('Haare färben', 'Hair colour', '65'), row('Bart rasieren', 'Beard shave', '25'), row('Bart färben', 'Beard colour', '25')]],
       ['familie', p('Kinder, Teens & Senioren', 'Kids, teens & seniors'), from('CHF 30'), [row('Kinderhaarschnitt', 'Kids’ haircut', '30', 'bis 12 Jahre', 'up to 12 years'), row('Waschen, Schneiden, Styling', 'Wash, cut & style', '35', '12 bis 18 Jahre', '12 to 18 years'), row('Senioren, Damen & Herren', 'Seniors, women & men', '35')]],
-      ['pflege', p('Behandlungen & Pflege', 'Treatments & care'), from('CHF 10'), [row('Keratin-Glättung', 'Keratin smoothing', from('200'), 'kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400'), row('Hair Botox', 'Hair Botox', '200'), row('Olaplex mit Kopfmassage', 'Olaplex with head massage', '25'), row('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products', '25'), row('Haarmaske mit Kopfmassage', 'Hair mask with head massage', '10'), row('Pflegebalsam', 'Care balm', '15'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Gesichtsreinigung', 'Facial cleansing', '80')]],
+      ['pflege', p('Behandlungen & Pflege', 'Treatments & care'), from('CHF 10'), [[p('Keratin-Glättung', 'Keratin smoothing'), from('200'), p('Glättet und bändigt krauses Haar', 'Smooths and tames frizzy hair') + '\n' + p('kurz 200 · mittel 300 · lang 400', 'short 200 · medium 300 · long 400')], row('Hair Botox', 'Hair Botox', '200', 'Intensivpflege für trockenes, strapaziertes Haar', 'Intensive care for dry, damaged hair'), row('Olaplex mit Kopfmassage', 'Olaplex with head massage', '25', 'Repariert die Haarstruktur, ideal nach dem Färben', 'Repairs the hair structure, ideal after colouring'), row('Steampod inkl. Pflegeprodukte', 'Steampod incl. care products', '25', 'Schonendes Glätten mit Dampf', 'Gentle straightening with steam'), row('Haarmaske mit Kopfmassage', 'Hair mask with head massage', '10'), row('Pflegebalsam', 'Care balm', '15'), row('Heisse Handtuchmassage', 'Hot towel massage', '25'), row('Gesichtsreinigung', 'Facial cleansing', '80')]],
       ['brauen', p('Brauen & Wimpern', 'Brows & lashes'), from('CHF 18'), [row('Brauen zupfen oder färben', 'Brow shaping or tint', '18'), row('Brauen zupfen und färben', 'Brow shaping and tint', '32'), row('Brauen-Threading', 'Brow threading', '20'), row('Wimpern färben', 'Lash tint', '25')]]
     ];
     document.getElementById('cats').innerHTML = cats.map(function (c) {
       return '<div class="cat"><span class="icon-badge"><img src="img/icons/' + c[0] + '.png" alt="" width="200" height="200" loading="lazy"></span><div class="cat-top"><h3>' + esc(c[1]) + '</h3><span class="pill">' + esc(c[2]) + '</span></div>' +
         c[3].map(function (r) {
-          return '<div class="item"><div class="ir"><span>' + esc(r[0]) + '</span><i aria-hidden="true"></i><b>' + esc(r[1]) + '</b></div>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>';
+          return '<div class="item"><div class="ir"><span>' + esc(r[0]) + '</span><i aria-hidden="true"></i><b>' + esc(r[1]) + '</b></div>' + (r[2] ? String(r[2]).split('\n').map(function (x) { return '<small>' + esc(x) + '</small>'; }).join('') : '') + '</div>';
         }).join('') + '</div>';
     }).join('');
 
